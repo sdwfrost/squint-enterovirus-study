@@ -1,0 +1,4 @@
+version,mutation_type,naive_aa_id_pct,repaired_aa_id_pct,aa_id_gain_pct,frameshifts_detected,lossless_orig_input_preserved
+AF448782.1,ins_plus1_nt300,37.87,100.0,62.13,1,True
+AJ544513.1,del_minus1_nt450,52.67,99.67,47.0,1,True
+AY177685.1,paired_comp_nt240_270,96.35,99.67,3.32,2,True

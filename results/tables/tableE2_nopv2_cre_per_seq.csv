@@ -1,0 +1,74 @@
+version,virus_type,classification,country,year,len_nt,cre5_nt_present,cre5_id_to_nOPV2,cre5_state,utr5_id_to_Sabin2,utr5_id_to_nOPV2,nt481_base,cre2c_ko_matches,cre2c_ko_total,cre2c_aa_diffs_vs_Sabin2,g2c_id_to_nOPV2,cre2c_state
+AF448782.1,PV2,cVDPV,,,7439,0,0.0,cre5_absent,0.8865,0.8796,-,0,8,1,0.8146,cre2C_Sabin_wt
+AY184219.1,PV1,Sabin,,,7441,0,0.0,cre5_absent,0.9187,0.9163,-,0,8,1,0.8085,cre2C_Sabin_wt
+AY184220.1,PV2,Sabin,,,7439,0,0.0,cre5_absent,1.0,0.9906,A,0,8,0,0.9919,cre2C_Sabin_wt
+AY184221.1,PV3,Sabin,,,7432,1,0.0159,cre5_absent,0.8956,0.8956,-,0,8,1,0.844,cre2C_Sabin_wt
+AY278552.1,PV2,Sabin-like,,,7439,0,0.0,cre5_absent,1.0,0.9906,-,0,8,0,0.9848,cre2C_Sabin_wt
+DQ995643.1,CVA13,NPEV-C,Bangladesh,,7458,0,0.0,cre5_absent,0.8822,0.8772,-,0,8,3,0.7244,cre2C_Sabin_wt
+EF015017.1,CVA20,NPEV-C,Bangladesh,,7440,0,0.0,cre5_absent,0.9091,0.9021,-,0,8,1,0.7974,cre2C_Sabin_wt
+JX275137.2,PV2,cVDPV,Nigeria,,7433,1,0.0159,cre5_absent,0.8721,0.8679,-,0,8,1,0.8298,cre2C_Sabin_wt
+KJ857507.1,EV-C99,NPEV-C,China,,7454,1,0.0159,cre5_absent,0.9053,0.8979,-,1,8,3,0.7173,cre2C_Sabin_wt
+MN654096.1,PV2,nOPV,,,7439,0,0.0,cre5_absent,0.9906,1.0,-,0,8,0,0.9919,cre2C_Sabin_wt
+MZ245455.1,PV2,nOPV,USA,,7500,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+OR129534.1,PV2,Sabin-like,USA,1945,7358,0,0.0,cre5_absent,1.0,0.9906,A,0,8,1,0.9899,cre2C_Sabin_wt
+OR253701.1,PV1,nOPV,USA,,7506,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+OR253702.1,PV3,nOPV,USA,,7497,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+OR726589.1,CVA21,NPEV-C,USA,,7392,0,0.0,cre5_absent,0.8901,0.8821,-,0,8,3,0.7194,cre2C_Sabin_wt
+PQ059262.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.9207,0.9167,-,0,8,1,0.8095,cre2C_Sabin_wt
+PQ059263.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.9262,0.9242,-,0,8,1,0.8075,cre2C_Sabin_wt
+PQ059264.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.9262,0.9242,-,0,8,1,0.8055,cre2C_Sabin_wt
+PQ059265.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.928,0.9261,-,0,8,1,0.8075,cre2C_Sabin_wt
+PQ059266.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.9225,0.9205,-,0,8,1,0.8075,cre2C_Sabin_wt
+PQ059267.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.9262,0.9242,-,0,8,1,0.8075,cre2C_Sabin_wt
+PQ059268.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.9262,0.9242,-,0,8,1,0.8095,cre2C_Sabin_wt
+PQ059269.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.9262,0.9242,-,0,8,1,0.8085,cre2C_Sabin_wt
+PQ059270.1,PV2,cVDPV-n,Nigeria,,7442,0,0.0,cre5_absent,0.9244,0.9223,-,0,8,1,0.8126,cre2C_Sabin_wt
+PQ824229.1,PV2,cVDPV,United Kingdom,,7362,0,0.0,cre5_absent,0.8911,0.892,-,2,8,1,0.8095,cre2C_NPEV_recomb
+PV576895.1,PV2,Sabin-like,Uganda,,7418,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000249.1,PV2,cVDPV-n,Central African Republic,,7360,0,0.0,cre5_absent,0.9154,0.911,-,0,8,1,0.8055,cre2C_Sabin_wt
+PX000252.1,PV2,cVDPV-n,Central African Republic,,7360,0,0.0,cre5_absent,0.9173,0.9129,-,0,8,1,0.8024,cre2C_Sabin_wt
+PX000254.1,PV2,cVDPV-n,Central African Republic,,7278,0,0.0,5UTR_truncated,0.9154,0.911,-,0,8,1,0.8055,cre2C_Sabin_wt
+PX000255.1,PV2,cVDPV-n,Central African Republic,,7360,0,0.0,cre5_absent,0.9154,0.911,-,0,8,1,0.8065,cre2C_Sabin_wt
+PX000269.1,PV2,nOPV-L,Central African Republic,,7469,63,0.9841,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000270.1,PV2,nOPV-L,Central African Republic,,7469,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000271.1,PV2,nOPV-L,Central African Republic,,7490,63,0.9841,cre5_intact,0.9887,0.9981,-,8,8,0,1.0,cre2C_KO_intact
+PX000272.1,PV2,nOPV-L,Central African Republic,,7477,63,0.9683,cre5_intact,0.9887,0.9981,-,8,8,0,1.0,cre2C_KO_intact
+PX000273.1,PV2,nOPV-L,Central African Republic,,7474,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000274.1,PV2,nOPV-L,Central African Republic,,7461,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,0.999,cre2C_KO_intact
+PX000276.1,PV2,nOPV-L,Central African Republic,,7453,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000278.1,PV2,nOPV-L,Central African Republic,,7453,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000279.1,PV2,nOPV-L,Central African Republic,,7290,0,0.0,5UTR_truncated,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000280.1,PV2,nOPV-L,Central African Republic,,7458,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000281.1,PV2,nOPV-L,Central African Republic,,7438,0,0.0,cre5_absent,0.921,0.9167,-,0,8,1,0.8105,cre2C_Sabin_wt
+PX000284.1,PV2,cVDPV-n,Central African Republic,,7360,0,0.0,cre5_absent,0.9228,0.9186,-,0,8,1,0.8095,cre2C_Sabin_wt
+PX000285.1,PV2,cVDPV-n,Central African Republic,,7392,0,0.0,cre5_absent,0.921,0.9167,-,0,8,1,0.8045,cre2C_Sabin_wt
+PX000287.1,PV2,VDPV-n,Central African Republic,,7465,63,0.8413,cre5_intact,0.913,0.9146,-,0,8,1,0.8116,cre2C_Sabin_wt
+PX000291.1,PV2,nOPV-L,Central African Republic,,7406,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000292.1,PV2,VDPV-n,Central African Republic,,7364,0,0.0,cre5_absent,0.934,0.9283,-,0,8,1,0.7913,cre2C_Sabin_wt
+PX000293.1,PV2,cVDPV-n,Central African Republic,,7278,0,0.0,5UTR_truncated,0.9154,0.911,-,0,8,1,0.8055,cre2C_Sabin_wt
+PX000294.1,PV2,nOPV-L,Central African Republic,,7452,63,0.9841,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000295.1,PV2,nOPV-L,Central African Republic,,7410,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000296.1,PV2,nOPV-L,Central African Republic,,7458,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000297.1,PV2,nOPV-L,Central African Republic,,7462,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000298.1,PV2,nOPV-L,Central African Republic,,7443,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000299.1,PV2,cVDPV-n,Central African Republic,,7280,0,0.0,5UTR_truncated,0.9154,0.911,-,0,8,1,0.8055,cre2C_Sabin_wt
+PX000300.1,PV2,nOPV-L,Central African Republic,,7398,63,0.9841,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000301.1,PV2,nOPV-L,Central African Republic,,7409,63,0.9841,cre5_intact,0.9887,0.9981,-,8,8,0,1.0,cre2C_KO_intact
+PX000302.1,PV2,nOPV-L,Central African Republic,,7414,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000304.1,PV2,cVDPV-n,Central African Republic,,7278,0,0.0,5UTR_truncated,0.9081,0.9034,-,0,8,1,0.8024,cre2C_Sabin_wt
+PX000305.1,PV2,cVDPV-n,Central African Republic,,7421,0,0.0,cre5_absent,0.9173,0.9129,-,0,8,1,0.8024,cre2C_Sabin_wt
+PX000308.1,PV2,nOPV-L,Central African Republic,,7469,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,0.999,cre2C_KO_intact
+PX000310.1,PV2,nOPV-L,Central African Republic,,7466,63,0.9841,cre5_intact,0.9887,0.9981,-,8,8,0,1.0,cre2C_KO_intact
+PX000312.1,PV2,nOPV-L,Central African Republic,,7405,63,0.9841,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX000313.1,PV2,nOPV-L,Central African Republic,,7441,63,0.9841,cre5_intact,0.9906,1.0,-,7,8,0,0.997,cre2C_KO_intact
+PX000314.1,PV2,cVDPV-n,Central African Republic,,7350,0,0.0,cre5_absent,0.9173,0.9129,-,1,8,1,0.8045,cre2C_Sabin_wt
+PX000315.1,PV2,nOPV-L,Central African Republic,,7415,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,0.999,cre2C_KO_intact
+PX000316.1,PV2,nOPV-L,Central African Republic,,7410,63,0.9841,cre5_intact,0.9906,1.0,-,8,8,0,0.999,cre2C_KO_intact
+PX000317.1,PV2,nOPV-L,Central African Republic,,7410,63,1.0,cre5_intact,0.9906,1.0,-,8,8,0,1.0,cre2C_KO_intact
+PX242080.1,CVA24,NPEV-C,Kenya,,7327,0,0.0,cre5_absent,0.8969,0.8919,-,1,8,3,0.7153,cre2C_Sabin_wt
+PX725678.1,PV2,cVDPV-n,Botswana,,7500,63,0.9841,cre5_intact,0.9868,0.9962,-,8,8,0,0.9959,cre2C_KO_intact
+PX725679.1,PV2,cVDPV-n,Botswana,,7501,63,0.9841,cre5_intact,0.9849,0.9944,-,8,8,0,0.9949,cre2C_KO_intact
+PX725680.1,PV2,cVDPV-n,Botswana,,7501,63,0.9683,cre5_intact,0.9868,0.9962,-,8,8,0,0.9939,cre2C_KO_intact
+PX725681.1,PV2,cVDPV-n,Botswana,,7501,63,0.9683,cre5_intact,0.9849,0.9944,-,8,8,0,0.9939,cre2C_KO_intact
+PX725682.1,PV2,cVDPV-n,Botswana,,7501,63,0.9683,cre5_intact,0.9849,0.9944,-,8,8,0,0.9949,cre2C_KO_intact
+PX939681.1,PV2,nOPV-L,Central African Republic,,7401,63,0.9841,cre5_intact,0.9868,0.9962,-,8,8,0,0.9959,cre2C_KO_intact

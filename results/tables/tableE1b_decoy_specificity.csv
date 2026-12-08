@@ -1,0 +1,7 @@
+region,mode,method,runtime_s,total_components,real_components,real_decoy_fp,decoy_singletons,decoy_total,species_purity_pct,species_ari,species_nmi
+5UTR,dna,squint_dna,2.78,8,1,0,6,12,26.23,0.0,0.0
+5UTR,nt,mafft_linsi,2.26,1,1,12,0,12,25.0,0.0,0.0
+VP1,codon,squint_codon,3.53,10,1,0,8,12,25.0,0.0,0.0
+VP1,nt,mafft_linsi,4.71,1,1,12,0,12,25.0,0.0,0.0
+3D,codon,squint_codon,8.79,8,1,0,6,12,25.0,0.0,0.0
+3D,nt,mafft_linsi,7.14,1,1,12,0,12,25.0,0.0,0.0

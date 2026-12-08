@@ -1,0 +1,14 @@
+region,sabin2_start,sabin2_end,expected_nt,extracted_s2_nt,extra_block_snap_nt,extracted_cols,n_seqs,latency_ms,exact_boundary_match,lossless_contains_region
+5UTR,1,747,747,747,0,985,12,31.45,True,True
+VP4,748,954,207,207,0,207,12,16.06,True,True
+VP2,955,1767,813,813,0,1102,12,9.65,True,True
+VP3,1768,2481,714,777,63,995,12,13.86,False,True
+VP1,2482,3384,903,917,14,1641,12,10.56,False,True
+2A,3385,3831,447,504,57,545,12,11.42,False,True
+2B,3832,4122,291,291,0,300,12,10.86,True,True
+2C,4123,5109,987,987,0,1003,12,9.3,True,True
+3A,5110,5370,261,261,0,282,12,12.62,True,True
+3B,5371,5436,66,66,0,66,12,8.71,True,True
+3C,5437,5985,549,577,28,599,12,9.49,False,True
+3D,5986,7371,1386,1411,25,1507,12,10.15,False,True
+3UTR,7372,7417,46,64,18,135,12,14.0,False,True

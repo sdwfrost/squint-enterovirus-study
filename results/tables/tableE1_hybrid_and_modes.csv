@@ -1,0 +1,6 @@
+method,runtime_s,num_components,num_columns,num_global_fine_cols,net_gain_nats,pair_precision,pair_recall,pair_f1,exact_col_tc,cds_gap_runs,non_mod3_gap_runs,frameshift_gap_pct,cds_gap_nt
+squint_hybrid,24.49,1,8939,7194,69550.2,0.9956,0.9433,0.9687,0.8755,493,261,52.94,15375
+squint_dna_strict,5.03,1,9923,6943,65119.8,0.9967,0.9063,0.9494,0.8184,829,611,73.7,27315
+squint_dna_max-f1,5.08,1,7956,7440,65119.8,0.9786,0.9593,0.9689,0.8842,476,277,58.19,6144
+mafft_auto,4.26,1,7639,7639,0.0,0.9627,0.9593,0.961,0.8965,232,60,25.86,2760
+mafft_linsi,8.24,1,7563,7563,0.0,0.97,0.9703,0.9702,0.9061,209,24,11.48,2043

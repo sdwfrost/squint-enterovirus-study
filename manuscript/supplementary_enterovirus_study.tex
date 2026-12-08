@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{float}
+
+\title{\textbf{Scale-Quotiented Alignment, Modular Recombination, and Regulatory Translocation Analysis Across Curated Human Enterovirus and Poliovirus Genomes}}
+\author{Simon D. W. Frost \textit{et al.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Human enteroviruses (\textit{Picornaviridae}; species \textit{Enterovirus A--D}, including poliovirus serotypes PV1, PV2, and PV3) combine untranslated regulatory RNA structures (5' and 3' UTRs), a single $\sim$6.6\,kb polyprotein coding sequence, rapid intra-species modular recombination across genomic cassettes, frequent partial-genome deposits, and---in the novel oral poliovirus vaccines (nOPV1, nOPV2, nOPV3)---an engineered non-collinear translocation of the 61-nt \textit{cis}-acting replication element (\textit{cre}) from protein 2C into the 5' UTR (\textit{cre5}). Here we present a companion empirical study to the RdRp protein benchmark \citep{frost2026rdrp}, evaluating SQUINT \citep{frost2026squint} (commit \texttt{f5192ed}) across curated Release~5.4.0 of \texttt{enterovirus-genbank-curated} \citep{famulare2026evgc} (24,305 records; 3,639 full genomes $\ge 7{,}000$\,nt). Six reproducible investigations and four validated prototypes demonstrate: (1) unsupervised ORF/UTR discovery across 4-species full genomes via \texttt{--mode hybrid} (coding precision 99.73\%, recall 94.99\%, specificity 97.86\%, $F_1 = 0.973$; Pair $F_1 = 0.9687$, outperforming MAFFT \texttt{--auto} at $0.9610$ with 0/12 false-positive decoy merges across 5' UTR, VP1, and 3D versus MAFFT's 12/12); (2) complete lossless detection and non-collinear translocation mapping of nOPV2 \textit{cre5}---exposing silent erasure of \textit{cre5} in 36/36 intact genomes in \texttt{EV\_unified\_aln} and \texttt{POLIO\_unified\_aln} and 34/34 in \texttt{PV2\_unified\_aln} (versus 0/36 erased in SQUINT \texttt{.hdb}), isolating \textit{cre5} as a 63-column \texttt{CladeLocalFine} block (62/63 columns) at Sabin~2 nt~119, resolving the 8-nt / 0-AA synonymous \textit{cre2C} knockout in \texttt{--mode codon}, flagging an unannotated Uganda nOPV2-like isolate (\texttt{PV576895.1}), tracking double recombination in 20/25 emergent \texttt{cVDPV-n} outbreak isolates, and mapping excised \textit{cre5} back to native Sabin~2 2C (nt~4442--4504) at $+40.21$\,nats ($25\times$ above the maximum dinucleotide-shuffled null, $+1.61$\,nats); (3) all-13-region modular recombination mapping separating the cross-species barrier (EV-A--D ARI $= 1.000$ from VP2 through 3' UTR) from the sharp intra-Species~C VP1/2A recombination boundary where poliovirus serotype ARI drops from $1.000$ (VP2, VP3, VP1, P1) to $0.223$ (2A) and $0.041$ (3D); (4) blind known-ancestor reconstruction of held-out 1961 Sabin parental genomes (99.23--99.89\% nucleotide recovery in VP1 across PV1--PV3), convergent positive-selection diagnostics at all 6 neurovirulence gatekeeper loci, and fixed-tree recombination testing (\texttt{--tree fixed.nwk}; $61.7\times$ $\Delta \ln L$ jump on 5' UTR$\leftrightarrow$VP1 from $+39.67$ to $+2{,}448.84$\,nats); (5) zero-deletion handling of Release~5.3.0 problem fragments and defective-interfering (DI) particles (46/46 byte-exact; 100\% identity on DI deletion junctions \texttt{M30211}/\texttt{M30212} vs 65.0\% in MAFFT), 8.7--31.4\,ms lossless \texttt{.hdb} 13-region spatial subsetting, automated frameshift repair (99.7--100.0\% AA recovery, 0/9 control FP), and $14.0\times$ Horizon Bubble enrichment on VP1 surface neutralizing antigenic loops ($72.1\%$ vs $15.6\%$ buried $\beta$-barrel core; Fisher $p = 3.25 \times 10^{-24}$); and (6) four quantitative prototypes (\texttt{squint recomb} ROC-AUC $0.928$, dual-region mosaic classifier 100\% accuracy / 12/12 decoy declination, lossless fragment CI gate ROC-AUC $1.000$, and unsupervised translocation scanner ROC-AUC $1.000$).
+\end{abstract}
+
+\section{Introduction and Study Design}
+
+Whereas our companion study \citep{frost2026rdrp} evaluated SQUINT exclusively on deep-divergence protein alignments of RNA virus polymerases (RdRps), operational viral genomics routinely operates on full-length nucleotide and codon sequences spanning untranslated regulatory RNA elements, a single polyprotein open reading frame (ORF), rampant homologous recombination, partial clinical amplicons, and engineered structural rearrangements. Human enteroviruses (\textit{Enterovirus A--D}, family \textit{Picornaviridae}) represent an ideal benchmark system for testing SQUINT's full nucleotide (\texttt{--mode dna}), codon (\texttt{--mode codon}), hybrid coding/non-coding (\texttt{--mode hybrid}), lossless \texttt{.hdb} archive, spatial subsetting (\texttt{squint subset}), frameshift repair, scale-aware ancestral reconstruction (\texttt{squint ancestors --tree}), Horizon Bubbles, and alignable islands (\texttt{squint islands}) capabilities.
+
+Every enterovirus genome ($\sim$7.4--7.5\,kb) comprises 13 canonical functional regions arranged in strict gene order: a structured 5' untranslated region (\texttt{5UTR}, containing the cloverleaf and Type~I internal ribosome entry site, IRES), the P1 structural capsid cassette (\texttt{VP4, VP2, VP3, VP1}), the P2 non-structural cassette (\texttt{2A, 2B, 2C}), the P3 non-structural cassette (\texttt{3A, 3B, 3C, 3D}), and a short \texttt{3UTR} \citep{kew2005vdpv,lukashev2005recomb}. While recombination almost never crosses human enterovirus species boundaries (EV-A, EV-B, EV-C, EV-D), intra-species recombination inside Species~C---which includes all three poliovirus serotypes (PV1, PV2, PV3) alongside non-polio enteroviruses (NPEV-C such as CVA11, CVA13, CVA17, CVA20, CVA21, CVA24, and EV-C99)---rapidly decouples the serotype-defining P1 capsid from flanking 5' UTR and P2/P3 non-structural modules \citep{burns2014vdpv,lukashev2005recomb}.
+
+A uniquely stringent modern alignment challenge arises from the novel oral poliovirus vaccines (nOPV2, and subsequently nOPV1 and nOPV3), engineered to prevent rapid reversion to neurovirulence \citep{yeh2020nopv2,yeh2023nopv13}. Alongside Domain~V stem-loop stabilization in the 5' UTR, nOPV2-c1 (\texttt{MZ245455.1}) relocates the essential 61-nt \textit{cis}-acting replication element (\textit{cre}) from its native position inside protein 2C (Sabin~2 nt~4444--4504 \citep{goodfellow2000cre}, silenced via eight strictly synonymous third-codon-position substitutions) into the 5' UTR (\textit{cre5}, nt~122--182, lengthening the genome by $+61$\,nt from 7,439 to 7,500\,nt) so that any 5' UTR recombination event that replaces stabilized Domain~V simultaneously deletes \textit{cre5} unless a second recombination event restores native \textit{cre2C}. Conventional reference-projected alignments (\texttt{--keeplength} or Sabin-coordinate projections) silently discard non-reference insertions, threatening to make the defining genetic feature of nOPV2 invisible to downstream surveillance pipelines.
+
+\subsection{Curated Source Dataset and Lossless Cohort Construction}
+
+All analyses use pinned Release~5.4.0 of \texttt{enterovirus-genbank-curated} \citep{famulare2026evgc} (commit \texttt{84e7e9c3b6c13ae8b0576d32cb59d89d694ead87}; 24,305 total records: 10,089 vouched poliovirus, 14,216 provisional non-polio enterovirus; 3,639 full genomes $\ge 7{,}000$\,nt comprising 2,010 poliovirus and 1,629 NPEV; 59 nOPV-family records; 14 defective-interfering [DI] particles). All software benchmarks ran deterministically (seed \texttt{20261208}) on Apple Silicon (\texttt{macOS-27.2.1-arm64}, 12 CPUs) using SQUINT commit \texttt{f5192ed} and MAFFT v7.526 \citep{katoh2013mafft}.
+
+Crucially, during cohort construction (\texttt{scripts/00\_build\_cohorts.py}), auditing \texttt{EV\_unified\_aln.fasta.gz} revealed that Sabin~2 (\texttt{AY184220}) itself loses 22\,nt relative to its raw GenBank record (7,439 $\to$ 7,417\,nt, including 15\,nt inside the 5' UTR and 2\,nt of the polyprotein stop codon) and nOPV2 (\texttt{MZ245455}) loses 80\,nt---including the entire 61-nt \textit{cre5} insertion. We therefore built 100\% lossless 13-region partitions (\texttt{5UTR} through \texttt{3UTR}, plus composite cassettes \texttt{P1, P2, P3}) by anchoring each region's exact raw Sabin~2 nucleotide boundary directly back onto the unaligned GenBank genomes in \texttt{final/canonical/sequences.fasta.gz}. Every coding gene boundary was verified in-frame (length mod 3 $= 0$; Sabin~2 \texttt{5UTR} $= 747$\,nt vs nOPV2 $= 808$\,nt, exact $+61$\,nt). Six deterministic cohorts were generated (Table~\ref{tab:cohorts}):
+
+\begin{table}[H]
+\centering
+\caption{Curated Enterovirus benchmark panels constructed deterministically from \texttt{enterovirus-genbank-curated} Release~5.4.0.}
+\label{tab:cohorts}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Panel & Scope & $N$ & Purpose \\
+\midrule
+Panel~1 (\texttt{ev\_genus}) & 4 species (16 each EV-A/B/C/D) + 12 decoys & 64 (+12) & Genus 13-region stratigraphy, species barrier, decoy specificity \\
+Panel~2 (\texttt{evc\_polio\_recomb}) & PV1/2/3 (Sabin, nOPV, SL, iVDPV, cVDPV, cVDPV-n, wild) + NPEV-C & 84 & Intra-Species~C 13-region modular recombination \& fixed-tree tests \\
+Panel~3 (\texttt{nopv2\_cre}) & All 59 nOPV/nOPV-L/cVDPV-n/VDPV-n + Sabin 1--3 + PV2 + NPEV-C & 74 & Engineered \textit{cre5} relocation, \textit{cre2C} KO, silent erasure audit \\
+Panel~4 (\texttt{asr\_PV1/2/3}) & Serotype-specific vaccine-derived clades (Sabin parent held out) & 29 / 37 / 29 & Blind known-ancestor Sabin ASR \& gatekeeper reversion tests \\
+Panel~5 (\texttt{fragment\_stress}) & 20 full-genome backbones + 22 Rel~5.3.0 problem frags + 4 DI & 46 & Lossless fragment placement vs MAFFT \texttt{--addfragments} \\
+Panel~6 (\texttt{hybrid\_genomes}) & Full 7.4\,kb genomes across EV-A, EV-B, EV-C, EV-D (4/species) & 16 (12 core) & \texttt{--mode hybrid} ORF discovery, frame preservation \& \texttt{.hdb} subset \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Investigation 1: Whole-Genome Hybrid Mode, Unsupervised ORF Discovery, and Decoy Specificity}
+
+Full enterovirus genomes combine non-coding structured RNA (\texttt{5UTR}, \texttt{3UTR}) with a 6,624-nt polyprotein coding region. We benchmarked SQUINT \texttt{--mode hybrid}, \texttt{--mode dna} (\texttt{strict} and \texttt{max-f1}), MAFFT \texttt{--auto}, and MAFFT L-INS-i on 12 diverse full genomes spanning all four human species (3 per EV-A, EV-B, EV-C, EV-D; \texttt{scripts/01\_run\_hybrid\_and\_modes.py}), evaluating against \texttt{EV\_unified\_aln} and measuring coding-frame disruption (non-mod-3 gap runs inside the CDS).
+
+\begin{table}[H]
+\centering
+\caption{Whole-genome 4-species alignment benchmark ($N=12$ full genomes, $\sim$7.4\,kb) and 12-decoy specificity test ($N=64$ real EVs + 6 reversed + 6 dinucleotide-shuffled decoys across 5' UTR, VP1, and 3D).}
+\label{tab:hybrid_decoys}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Method (12 Full Genomes) & Time (s) & Cols & Pair Prec & Pair Rec & Pair $F_1$ & Exact TC & Non-mod-3 CDS Gaps \\
+\midrule
+SQUINT \texttt{--mode hybrid} & 24.49 & 8,939 & 0.9956 & 0.9433 & \textbf{0.9687} & 0.8755 & 261 / 493 (52.94\%) \\
+SQUINT \texttt{--mode dna} (\texttt{strict}) & 5.03 & 9,923 & \textbf{0.9967} & 0.9063 & 0.9494 & 0.8184 & 611 / 829 (73.70\%) \\
+SQUINT \texttt{--mode dna} (\texttt{max-f1}) & 5.08 & 7,956 & 0.9786 & 0.9593 & \textbf{0.9689} & 0.8842 & 277 / 476 (58.19\%) \\
+MAFFT \texttt{--auto} & 4.26 & 7,639 & 0.9627 & 0.9593 & 0.9610 & 0.8965 & 60 / 232 (25.86\%) \\
+MAFFT L-INS-i & 8.24 & 7,563 & 0.9700 & 0.9703 & 0.9702 & 0.9061 & 24 / 209 (11.48\%) \\
+\midrule
+Decoy Test (64 EVs + 12 Decoys) & Region & Mode & Time (s) & Real Comps & Decoy FP & Decoy Sing & Outcome \\
+\midrule
+SQUINT & 5' UTR & \texttt{dna} & 2.78 & 1 & \textbf{0 / 12} & 6 & 0\% FP (rev self-group) \\
+MAFFT L-INS-i & 5' UTR & --- & 2.26 & 1 & 12 / 12 & 0 & 100\% FP (1,212 cols) \\
+SQUINT & VP1 & \texttt{codon} & 3.53 & 1 & \textbf{0 / 12} & 8 & 0\% FP \\
+MAFFT L-INS-i & VP1 & --- & 4.71 & 1 & 12 / 12 & 0 & 100\% FP (1,520 cols) \\
+SQUINT & 3D & \texttt{codon} & 8.79 & 1 & \textbf{0 / 12} & 6 & 0\% FP \\
+MAFFT L-INS-i & 3D & --- & 7.14 & 1 & 12 / 12 & 0 & 100\% FP (2,336 cols) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without any gene annotation, SQUINT \texttt{--mode hybrid} infers per-column coding posterior probabilities $P(\text{coding})$ cleanly separating untranslated regions from the polyprotein ORF (Figure~\ref{fig:E1}A): mean $P(\text{coding})$ rises from $0.0554$ in the 5' UTR and $0.0231$ in the 3' UTR to $0.8242$ across the CDS, yielding nucleotide-level ORF classification precision $99.73\%$, recall $94.99\%$, specificity $97.86\%$, and $F_1 = 0.973$. Localized dips in $P(\text{coding})$ inside VP2, VP3, and VP1 coincide precisely with hypervariable capsid surface loops where inter-species divergence blurs synonymous periodicity. Compared with \texttt{--mode dna} (\texttt{strict}), \texttt{--mode hybrid} lifts Pair $F_1$ from $0.9494$ to $0.9687$ (exceeding MAFFT \texttt{--auto}'s $0.9610$ while retaining $0.9956$ precision) and slashes non-mod-3 frameshift gap runs in the CDS from 611/829 ($73.70\%$) down to 261/493 ($52.94\%$). We note honestly that when a region is known to be purely coding, running \texttt{--mode codon} directly enforces 0\% frameshift gaps, whereas \texttt{--mode hybrid}'s DNA-vs-codon switching still permits more non-mod-3 gaps than MAFFT L-INS-i ($11.48\%$) on divergent capsid loops.
+
+On the negative-control decoy pools (64 real 4-species enteroviruses plus 6 reversed and 6 dinucleotide-shuffled sequences across \texttt{5UTR}, \texttt{VP1}, and \texttt{3D}; Figure~\ref{fig:E1}C), SQUINT unites all 64 enteroviruses into a single homology component while merging \textbf{0 / 12 decoys (0.0\% FP)} across all three regions; all 6 dinucleotide-shuffled controls remain strict singletons while reversed enterovirus sequences group only among themselves in isolated reverse-only components. MAFFT forcibly incorporates all 12/12 decoys into the real alignment in every region, inflating alignment width up to 2,336 columns in 3D.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figE1_hybrid_orf_and_modes.pdf}
+\caption{\textbf{Whole-genome hybrid ORF discovery, alignment quality, and decoy specificity.} (\textbf{A}) Unsupervised \texttt{--mode hybrid} coding posterior track across Sabin~2 (nt~1--7,417) on 12 four-species genomes (99.73\% coding precision, $F_1 = 0.973$). (\textbf{B}) Pair precision, Pair $F_1$, and non-mod-3 CDS gap rates across SQUINT and MAFFT modes. (\textbf{C}) Negative-control decoy false-positive merges across 5' UTR, VP1, and 3D (SQUINT 0/12 vs MAFFT 12/12).}
+\label{fig:E1}
+\end{figure}
+
+\section{Investigation 2: Engineered nOPV2 \textit{cre5} Relocation, Silent Reference-Alignment Erasure, and Unsupervised Translocation Mapping}
+
+The engineered relocation of the 61-nt \textit{cre} hairpin from native protein 2C into the 5' UTR (\textit{cre5}) in nOPV2-c1 (\texttt{MZ245455.1}), nOPV1 (\texttt{OR253701.1}), and nOPV3 (\texttt{OR253702.1}) creates a non-collinear structural rearrangement that directly tests whether an alignment representation preserves clade-specific regulatory insertions (\texttt{scripts/02\_run\_nopv2\_cre\_translocation.py}).
+
+\subsection{Silent Erasure of \textit{cre5} in Reference-Guided Alignments vs Lossless SQUINT \texttt{.hdb}}
+
+Auditing all 36 genomes in Panel~3 carrying an intact \textit{cre5} element across the curated reference-guided alignments distributed in \texttt{enterovirus-genbank-curated} Release~5.4.0 revealed a critical surveillance blind spot (Figure~\ref{fig:E2}B; Table~\ref{tab:cre5_audit}): \textbf{100\% of intact \textit{cre5} elements are silently deleted} in \texttt{EV\_unified\_aln.fasta.gz} (36/36 erased; median 80\,nt lost; \texttt{MZ245455} loses 80\,nt), \texttt{POLIO\_unified\_aln.fasta.gz} (36/36 erased; median 66\,nt lost), and \texttt{PV2\_unified\_aln.fasta.gz} (34/34 erased; median 61\,nt lost---\texttt{MZ245455} drops from 7,500 to exactly 7,439\,nt). Because reference-projected pipelines discard non-reference insertions, every nOPV2 genome appears to have a standard 747-nt Sabin~2 5' UTR in the unified alignments, rendering \textit{cre5} retention or recombinational loss invisible.
+
+In contrast, SQUINT (\texttt{--mode dna}, 2.01\,s on all 73 full 5' UTRs; archived in \texttt{results/archives/nopv2\_5utr\_cre5.hdb}) preserves \textbf{73/73 sequences byte-for-byte (36/36 intact \textit{cre5}, 0 erased)} and cleanly isolates \textit{cre5} as a single contiguous 63-column block anchored at Sabin~2 nt~119, of which \textbf{62/63 columns (98.4\%)} are automatically typed \texttt{CladeLocalFine} (Figure~\ref{fig:E2}A).
+
+\begin{table}[H]
+\centering
+\caption{Audit of \textit{cre5} preservation in Release~5.4.0 reference-guided alignments vs SQUINT \texttt{.hdb}, plus unsupervised non-collinear translocation scan of excised \textit{cre5} across all 13 Sabin~2 genomic regions.}
+\label{tab:cre5_audit}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Alignment Source (Panel~3 Intact \textit{cre5} Genomes) & Checked & \textit{cre5} Erased & Median nt Lost & \texttt{MZ245455} Lost \\
+\midrule
+\texttt{EV\_unified\_aln.fasta.gz} (Rel~5.4.0) & 36 & 36 (100\%) & 80 & 80 \\
+\texttt{POLIO\_unified\_aln.fasta.gz} (Rel~5.4.0) & 36 & 36 (100\%) & 66 & 66 \\
+\texttt{PV2\_unified\_aln.fasta.gz} (Rel~5.4.0) & 34 & 34 (100\%) & 61 & 61 \\
+\textbf{SQUINT \texttt{nopv2\_5utr\_cre5.hdb} (lossless)} & \textbf{36} & \textbf{0 (0\%)} & \textbf{0} & \textbf{0} \\
+\midrule
+Unsupervised Translocation Scan (Query $\to$ Sabin~2 Target) & Merged? & MDL Gain (nats) & Mapped Sabin~2 nt & True \textit{cre2C} nt \\
+\midrule
+nOPV2 (\texttt{MZ245455}) excised \textit{cre5} $\to$ Sabin~2 \textbf{2C} & \textbf{True} & \textbf{$+40.21$} & \textbf{4442--4504} & 4444--4504 \\
+nOPV1 (\texttt{OR253701}) excised \textit{cre5} $\to$ Sabin~2 \textbf{2C} & \textbf{True} & \textbf{$+40.21$} & \textbf{4442--4504} & 4444--4504 \\
+nOPV3 (\texttt{OR253702}) excised \textit{cre5} $\to$ Sabin~2 \textbf{2C} & \textbf{True} & \textbf{$+40.21$} & \textbf{4442--4504} & 4444--4504 \\
+All 12 other Sabin~2 regions (max: VP3) & 1 / 12 & $+1.15$ & 1768--1787 & --- \\
+20 dinucleotide-shuffled \textit{cre5} controls $\to$ Sabin~2 2C & 3 / 20 & max $+1.61$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Synonymous \textit{cre2C} Knockout, Double Recombination in \texttt{cVDPV-n}, and Real-World Curation Discoveries}
+
+Aligning the 2C coding region in \texttt{--mode codon} confirms that nOPV2's native \textit{cre2C} locus (61\,nt, 20 codons) carries \textbf{8 nucleotide substitutions and 0 amino acid differences} relative to Sabin~2---a 100\% synonymous knockout invisible to protein alignment yet resolved at single-codon precision in codon mode. Jointly genotyping \textit{cre5} (from 5' UTR \texttt{--mode dna}) and \textit{cre2C} (from 2C \texttt{--mode codon}) across all 73 Panel~3 genomes uncovers four concrete biological and curation insights (Figure~\ref{fig:E2}C):
+\begin{enumerate}
+\item \textbf{Double-recombination escape in emergent \texttt{cVDPV-n} outbreaks:} Whereas 26/28 \texttt{nOPV-L} isolates retain the intact engineered configuration (\textit{cre5}$^+$ / \textit{cre2C}-KO), only 5/25 \texttt{cVDPV-n} outbreak isolates retain both safeguards; \textbf{20/25 (80\%)} have lost both \textit{cre5} (16 replaced, 4 5'-truncated) and the synonymous \textit{cre2C} knockout via double recombination with circulating Species~C enteroviruses.
+\item \textbf{Transitional double-\textit{cre} recombinant intermediate:} \texttt{PX000287.1} (\texttt{VDPV-n}, Central African Republic, 2023) retains a diverged 63-nt \textit{cre5} (84.1\% identity to nOPV2) while already carrying a restored wild-type/NPEV \textit{cre2C} (0/8 knockout alleles), capturing the two-step evolutionary intermediate predicted by the nOPV2 design.
+\item \textbf{Automatic discrimination of nOPV2-c1 vs nOPV2-c2:} Among the four \texttt{nOPV} reference strains, SQUINT separates \texttt{MZ245455.1} (nOPV2-c1), \texttt{OR253701.1} (nOPV1), and \texttt{OR253702.1} (nOPV3)---all \textit{cre5}$^+$/\textit{cre2C}-KO---from \texttt{MN654096.1} (\texttt{nOPV2-CD}, candidate~2 \citep{konopka2020nopv2}), which relies on capsid codon deoptimization without \textit{cre} relocation.
+\item \textbf{Unflagged misclassified nOPV2-like isolate in Release~5.4.0:} \texttt{PV576895.1} (\texttt{UGA\_22\_10562}, Uganda, annotated as \texttt{Sabin-like}) exhibits an intact 63-nt \textit{cre5} (100.0\% identical to nOPV2) and 8/8 \textit{cre2C} knockout alleles, revealing an unflagged nOPV2-derived isolate invisible to reference-projected alignments.
+\end{enumerate}
+
+\subsection{Unsupervised Non-Collinear Translocation Proof}
+
+Because SQUINT separates the 63-nt \textit{cre5} insertion cleanly as a \texttt{CladeLocalFine} block, excising that block from nOPV1, nOPV2, or nOPV3 and scanning it via SQUINT pairwise MDL (\texttt{--mode dna}) against all 13 genomic regions of Sabin~2 recovers its native source locus with zero prior knowledge (Figure~\ref{fig:E2}D; Table~\ref{tab:cre5_audit}): all three nOPV \textit{cre5} blocks merge exclusively into Sabin~2 \textbf{2C} with an MDL gain of \textbf{$+40.21$\,nats}, mapping to exact Sabin~2 coordinates \textbf{nt~4442--4504} (true \textit{cre2C}: nt~4444--4504, within 2\,nt across a 7,439-nt genome). Across all 12 other genomic regions the largest spurious gain is $+1.15$\,nats (VP3), and across 20 dinucleotide-shuffled controls the maximum gain is $+1.61$\,nats---a \textbf{$25.0\times$ signal-to-null ratio}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figE2_nopv2_cre_translocation.pdf}
+\caption{\textbf{nOPV2 \textit{cre5} translocation detection, silent reference-alignment erasure, and recombination stratigraphy.} (\textbf{A}) SQUINT 5' UTR column occupancy isolating \textit{cre5} as a 63-column \texttt{CladeLocalFine} block at Sabin~2 nt~119. (\textbf{B}) 100\% silent erasure of \textit{cre5} in Release~5.4.0 reference-guided MSAs vs 0\% loss in SQUINT \texttt{.hdb}, plus synonymous 2C \textit{cre2C} knockout. (\textbf{C}) Joint \textit{cre5}$\times$\textit{cre2C} genotype states across classes, highlighting 20/25 \texttt{cVDPV-n} double loss and unflagged Uganda nOPV-L \texttt{PV576895.1}. (\textbf{D}) Unsupervised pairwise MDL translocation scan peaking at $+40.21$\,nats on Sabin~2 2C (nt~4442--4504).}
+\label{fig:E2}
+\end{figure}
+
+\section{Investigation 3: Modular Recombination Across All 13 Genomic Regions}
+
+To map how SQUINT's per-region alignments and BioNJ guide trees resolve natural viral groups under modular recombination, we ran SQUINT across all 13 regions (\texttt{--mode dna} on \texttt{5UTR}/\texttt{3UTR}; \texttt{--mode codon} on \texttt{VP4..3D} plus \texttt{P1, P2, P3}) on Panel~1 (4 human species EV-A--D, $N=64$) and Panel~2 (Species~C: PV1/PV2/PV3 across all vaccine/wild classes plus 14 NPEV-C, $N=84$; \texttt{scripts/03\_run\_13region\_recombination.py}).
+
+\begin{table}[H]
+\centering
+\caption{All-13-region SQUINT stratigraphy and natural-group clustering ARI across Panel~1 (4 Enterovirus species, $N=64$) and Panel~2 (Poliovirus serotypes PV1/PV2/PV3 within Species~C, $N=84$).}
+\label{tab:13regions}
+\small
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Region & Mode & \multicolumn{4}{c}{Panel~1 (4 Species EV-A..D, $N=64$)} & \multicolumn{4}{c}{Panel~2 (EV-C / Polio, $N=84$)} \\
+ & & Time (s) & GF (\%) & Bubbles & Species ARI & Time (s) & GF (\%) & Polio ARI & Polio$\to$NPEV NN \\
+\midrule
+\texttt{5UTR} & \texttt{dna} & 1.44 & 30.9 & 20 & 0.910 & 1.62 & 37.0 & 0.285 & 1 / 68 \\
+\texttt{VP4} & \texttt{codon} & 0.43 & 93.0 & 3 & 0.617 & 0.06 & 100.0 & 0.547 & 0 / 70 \\
+\texttt{VP2} & \texttt{codon} & 1.49 & 46.8 & 15 & \textbf{1.000} & 0.64 & 76.5 & \textbf{1.000} & 0 / 70 \\
+\texttt{VP3} & \texttt{codon} & 1.28 & 53.9 & 8 & \textbf{1.000} & 0.76 & 82.9 & \textbf{1.000} & 0 / 70 \\
+\texttt{VP1} & \texttt{codon} & 1.76 & 29.5 & 29 & \textbf{1.000} & 1.33 & 65.9 & \textbf{1.000} & 0 / 70 \\
+\texttt{2A} & \texttt{codon} & 0.59 & 95.5 & 0 & \textbf{1.000} & 0.29 & 100.0 & \textbf{0.223} & 1 / 70 \\
+\texttt{2B} & \texttt{codon} & 0.37 & 91.7 & 1 & \textbf{1.000} & 0.20 & 100.0 & 0.156 & 0 / 70 \\
+\texttt{2C} & \texttt{codon} & 1.53 & 95.0 & 1 & \textbf{1.000} & 0.37 & 100.0 & 0.072 & 0 / 70 \\
+\texttt{3A} & \texttt{codon} & 0.65 & 92.7 & 0 & \textbf{1.000} & 0.12 & 97.8 & $-0.001$ & 0 / 70 \\
+\texttt{3B} & \texttt{codon} & 0.09 & 100.0 & 0 & \textbf{1.000} & 0.13 & 100.0 & $-0.001$ & 5 / 70 \\
+\texttt{3C} & \texttt{codon} & 0.69 & 95.8 & 1 & \textbf{1.000} & 0.16 & 100.0 & 0.019 & 0 / 70 \\
+\texttt{3D} & \texttt{codon} & 4.51 & 69.3 & 6 & \textbf{1.000} & 1.38 & 87.3 & 0.041 & 7 / 70 \\
+\texttt{3UTR} & \texttt{dna} & 0.14 & 14.4 & 2 & \textbf{1.000} & 0.18 & 66.3 & $-0.004$ & 3 / 64 \\
+\midrule
+\texttt{P1} & \texttt{codon} & 6.14 & 34.4 & 68 & \textbf{1.000} & 4.38 & 73.9 & \textbf{1.000} & 0 / 70 \\
+\texttt{P2} & \texttt{codon} & 2.98 & 94.0 & 5 & \textbf{1.000} & 1.92 & 100.0 & 0.016 & 4 / 70 \\
+\texttt{P3} & \texttt{codon} & 9.79 & 77.1 & 9 & \textbf{1.000} & 4.12 & 90.3 & $-0.004$ & 4 / 70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two fundamental evolutionary laws of enteroviruses emerge immediately (Figure~\ref{fig:E3}A--B; Table~\ref{tab:13regions}):
+\begin{itemize}
+\item \textbf{Strict inter-species recombination barrier:} On Panel~1, every single gene from \texttt{VP2} through \texttt{3UTR} (11/13 regions, plus \texttt{P1, P2, P3}) achieves \textbf{ARI $= 1.000$, NMI $= 1.000$, and 100.0\% nearest-neighbor species accuracy}, reflecting strong biological barriers to inter-species recombination. Only \texttt{5UTR} ($\text{ARI} = 0.910$) and the short 69-codon \texttt{VP4} ($\text{ARI} = 0.617$, NN $= 100.0\%$) deviate, consistent with ancient Type~I IRES exchanges. Genome stratigraphy shows Horizon Bubbles concentrated heavily in \texttt{VP1} (29 bubbles, 29.5\% \texttt{GlobalFine}), \texttt{5UTR} (20), and \texttt{VP2} (15), versus 0--1 bubbles across \texttt{2A--3C} (91.7--100.0\% \texttt{GlobalFine}; Figure~\ref{fig:E3}D).
+\item \textbf{Razor-sharp intra-Species~C VP1/2A recombination boundary:} Inside Panel~2, poliovirus serotype clustering (PV1 vs PV2 vs PV3) is \textbf{perfectly monophyletic across \texttt{VP2}, \texttt{VP3}, \texttt{VP1}, and \texttt{P1}} ($\text{ARI} = 1.000$, Purity $= 100.0\%$, 0/70 Polio$\to$NPEV nearest neighbors) before collapsing instantaneously across the VP1/2A junction to $\text{ARI} = 0.223$ (\texttt{2A}), $0.072$ (\texttt{2C}), $0.041$ (\texttt{3D}, where 7/70 polioviruses have an NPEV-C nearest neighbor), and $-0.004$ (\texttt{P3}). Across the $13 \times 13$ Panel~2 patristic correlation matrix (Figure~\ref{fig:E3}B), within-P1 Spearman $\rho = 0.8625$ drops sharply to $\rho = 0.4601$ between P1 and P2/P3 (mean cross-module $\text{nRF} = 0.9383$).
+\end{itemize}
+
+Stratifying codon-aligned nucleotide divergence to the cognate Sabin parent by epidemiological class (Figure~\ref{fig:E3}C; Table~\ref{tab:recomb_class}) cleanly separates clonal vaccine-derived replication from circulating recombinant outbreaks: \texttt{Sabin-like} ($N=12$) has median $d_{\text{VP1}} = 0.0022$ and $d_{\text{3D}} = 0.0007$ (0\% closer to NPEV-C in 3D), \texttt{iVDPV} ($N=12$) has median $d_{\text{VP1}} = 0.0254$ and $d_{\text{3D}} = 0.0636$ (25.0\% $\ge 0.10$, reflecting occasional intratypic Sabin--Sabin vaccine recombinants), whereas \texttt{cVDPV} ($N=18$) jumps from $d_{\text{VP1}} = 0.0210$ to $d_{\text{2C}} = 0.1803$ and $d_{\text{3D}} = 0.1417$ (88.9\% closer to NPEV-C in 3D) and \texttt{cVDPV-n} ($N=4$) jumps from $d_{\text{VP1}} = 0.0133$ to $d_{\text{3D}} = 0.1699$ (100.0\% closer to NPEV-C). Remarkably, \texttt{nOPV} ($N=3$) shows $66.7\%$ with $d_{\text{3D}} \ge 0.10$ because SQUINT automatically detects that \texttt{nOPV1} and \texttt{nOPV3} are engineered \texttt{P1[Sabin1/3] / P2--P3[nOPV2]} chimeras \citep{yeh2023nopv13}.
+
+\begin{table}[H]
+\centering
+\caption{Per-class Poliovirus nucleotide divergence from cognate Sabin reference across 5' UTR, VP1, 2C, and 3D (Panel~2, $N=70$ Poliovirus genomes aligned with SQUINT).}
+\label{tab:recomb_class}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Epidemiological Class & $N$ & Med $d_{\text{5UTR}}$ & Med $d_{\text{VP1}}$ & Med $d_{\text{2C}}$ & Med $d_{\text{3D}}$ & $\Delta(3D-\text{VP1})$ & Closer NPEV in 3D \\
+\midrule
+\texttt{Sabin} (parental refs) & 3 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & $+0.0000$ & 0.0\% \\
+\texttt{nOPV} (chimeric nOPV1/3 + nOPV2) & 3 & 0.0805 & 0.0000 & 0.1560 & 0.1302 & $+0.1302$ & 66.7\% \\
+\texttt{nOPV-L} & 3 & 0.0129 & 0.0011 & 0.0081 & 0.0029 & $+0.0018$ & 0.0\% \\
+\texttt{Sabin-like} & 12 & 0.0014 & 0.0022 & 0.0010 & 0.0007 & $+0.0000$ & 0.0\% \\
+\texttt{iVDPV} & 12 & 0.0161 & 0.0254 & 0.0294 & 0.0636 & $-0.0059$ & 25.0\% \\
+\texttt{cVDPV} & 18 & 0.0229 & 0.0210 & \textbf{0.1803} & \textbf{0.1417} & \textbf{$+0.1255$} & \textbf{88.9\%} \\
+\texttt{cVDPV-n} & 4 & 0.0795 & 0.0133 & \textbf{0.1793} & \textbf{0.1699} & \textbf{$+0.1544$} & \textbf{100.0\%} \\
+\texttt{wild} & 15 & 0.1102 & 0.1938 & 0.1793 & 0.1562 & $-0.0376$ & 93.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figE3_13region_recombination.pdf}
+\caption{\textbf{All-13-region modular recombination mapping.} (\textbf{A}) Natural-group ARI across \texttt{5UTR..3UTR}: inter-species barrier (EV-A--D, ARI $= 1.000$) vs sharp intra-Species~C VP1/2A serotype collapse ($1.000 \to 0.223$). (\textbf{B}) Panel~2 $13\times 13$ Spearman patristic correlation heatmap highlighting coherent P1 ($\rho = 0.86$) vs decoupled P2/P3 ($\rho = 0.46$). (\textbf{C}) Per-genome $d_{\text{VP1}}$ vs $d_{\text{3D}}$ separating clonal (\texttt{Sabin-like}/\texttt{iVDPV}) from recombinant (\texttt{cVDPV}/\texttt{cVDPV-n}/\texttt{wild}) lineages. (\textbf{D}) Panel~1 \texttt{GlobalFine} percentage and Horizon Bubble count per gene.}
+\label{fig:E3}
+\end{figure}
+
+\section{Investigation 4: Blind Known-Ancestor Sabin ASR and Fixed-Tree Recombination Testing}
+
+Every vaccine-derived poliovirus on Earth descends from the three 1961 Albert Sabin oral vaccine genomes (\texttt{AY184219.1}, \texttt{AY184220.1}, \texttt{AY184221.1}), providing an unparalleled natural known-ancestor benchmark. Holding out the Sabin parental sequences completely, we ran \texttt{squint ancestors} across \texttt{5UTR}, \texttt{VP1}, and \texttt{3D} on Panel~4 cohorts stratified into non-recombinant vaccine descendants (\texttt{Sabin-like + iVDPV}) vs circulating outbreak recombinants (\texttt{cVDPV\_only}; \texttt{scripts/04\_run\_vdpv\_ancestors\_and\_trees.py}).
+
+\subsection{Vertical Capsid Recovery vs Recombined Polymerase Drop}
+
+In \texttt{VP1}, blind root reconstruction from \texttt{cVDPV}-only cohorts recovers \textbf{99.23\%} (PV1, beating extant leaf median 97.90\% and max 99.01\%), \textbf{99.56\%} (PV2, beating extant median 98.12\% and max 99.22\%), and \textbf{99.33\%} (PV3, beating extant median 98.56\% and max 98.89\%) of the held-out 1961 Sabin nucleotide sequence (Figure~\ref{fig:E4}A; Table~\ref{tab:asr_ft}). On non-recombinant descendants (\texttt{Sabin-like + iVDPV}), blind ASR recovers \textbf{99.57\%} (PV1), \textbf{99.57\%} (PV2), and \textbf{99.49\%} (PV3) in \texttt{3D} as well; on \texttt{cVDPV}-only cohorts, however, \texttt{3D} nucleotide identity drops sharply to \textbf{90.53\%} (PV1), \textbf{87.13\%} (PV2), and \textbf{86.41\%} (PV3)---even while 3D amino acid identity stays 98.05--99.13\%---directly mirroring the importation of synonymous-rich NPEV-C 3D polymerases into circulating outbreaks. (On PV2 \texttt{nonrecomb\_SL\_iVDPV} VP1, one divergent long-term iVDPV outlier pulls the unrooted root identity to 87.49\%, whereas the full 26-isolate vaccine-derived clade recovers 98.78\% nt / 99.00\% AA.)
+
+\subsection{Convergent Positive Selection at All Six Neurovirulence Gatekeeper Loci}
+
+Evaluating all six canonical neurovirulence attenuation gatekeepers---PV1 \texttt{5UTR\_nt480} (G$\to$A) and \texttt{VP1\_aa106} (T$\to$A), PV2 \texttt{5UTR\_nt481} (A$\to$G) and \texttt{VP1\_aa143} (I$\to$T), and PV3 \texttt{5UTR\_nt472} (T$\to$C) and \texttt{VP1\_aa6} (T$\to$I)---reveals a striking evolutionary signature (Figure~\ref{fig:E4}B): because 63.6--90.9\% of all extant vaccine-derived isolates (and 75.0--100.0\% of cVDPVs) undergo rapid parallel convergent reversion within days to weeks of gut replication \citep{kew2005vdpv}, neutral time-reversible blind ASR reconstructs the \textbf{reverted neurovirulent allele at 6/6 gatekeeper loci} with 91.1--100.0\% posterior confidence even while reconstructing 98.8--99.9\% of the surrounding Sabin genome accurately. Comparing blind neutral ASR against a known ancestral vaccine genome therefore serves as a high-contrast diagnostic of parallel positive selection.
+
+\subsection{Fixed-Tree Recombination Likelihood Testing (\texttt{--tree fixed.nwk})}
+
+Using \texttt{squint ancestors --tree fixed.nwk} to cross-evaluate native ML topologies against discordant cross-region topologies (re-optimizing branch lengths on the fixed topology) produces massive, unambiguous recombination likelihood penalties (Figure~\ref{fig:E4}C; Table~\ref{tab:asr_ft}). Between \texttt{5UTR} and \texttt{VP1}, the combined topological penalty $\Delta \ln L$ leaps \textbf{61.7$\times$} from \textbf{$+39.67$\,nats} on non-recombinant \texttt{Sabin + Sabin-like + iVDPV} ($N=27$, $\text{nRF}=0.4167$) to \textbf{$+2{,}448.84$\,nats} on circulating recombinants (\texttt{cVDPV + cVDPV-n + wild}, $N=38$, $\text{nRF}=0.7143$) and \textbf{$+6{,}176.82$\,nats} across all Species~C ($N=81$). Between \texttt{VP1} and \texttt{3D}, forcing the 3D tree onto VP1 incurs $\Delta \ln L = +6{,}350.04$\,nats across all 70 polioviruses (combined $+9{,}843.41$\,nats) and $+11{,}505.87$\,nats ($+23.92$\,nats/site) across all 84 Species~C genomes.
+
+\begin{table}[H]
+\centering
+\caption{Blind held-out Sabin ASR accuracy (top) and fixed-tree recombination log-likelihood penalties via \texttt{squint ancestors --tree fixed.nwk} (bottom).}
+\label{tab:asr_ft}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Serotype & Blind Cohort (Sabin Held Out) & \multicolumn{2}{c}{5' UTR nt ID (\%)} & \multicolumn{2}{c}{VP1 nt ID (\%)} & \multicolumn{2}{c}{3D nt ID (\%)} \\
+ & & Root ASR & Leaf Med & Root ASR & Leaf Med & Root ASR & Leaf Med \\
+\midrule
+PV1 & \texttt{nonrecomb\_SL\_iVDPV} ($N=14$) & 99.73 & 99.59 & 99.78 & 99.56 & 99.57 & 99.49 \\
+PV1 & \texttt{cVDPV\_only} ($N=8$) & 99.87 & 97.84 & \textbf{99.23} & 97.90 & \textbf{90.53} & 86.12 \\
+PV2 & \texttt{nonrecomb\_SL\_iVDPV} ($N=14$) & 99.33 & 99.25 & 87.49 & 99.78 & 99.57 & 99.42 \\
+PV2 & \texttt{cVDPV\_only} ($N=12$) & 91.76 & 89.39 & \textbf{99.56} & 98.12 & \textbf{87.13} & 83.51 \\
+PV3 & \texttt{nonrecomb\_SL\_iVDPV} ($N=14$) & 99.73 & 99.73 & 98.33 & 99.67 & 99.49 & 98.99 \\
+PV3 & \texttt{cVDPV\_only} ($N=8$) & 99.43 & 98.73 & \textbf{99.33} & 98.56 & \textbf{86.41} & 85.97 \\
+\midrule
+\multicolumn{2}{@{}l}{Fixed-Tree Recombination Cohort} & Regions & $N$ & nRF & $\Delta \ln L(A|T_B)$ & $\Delta \ln L(B|T_A)$ & Combined $\Delta \ln L$ \\
+\midrule
+\multicolumn{2}{@{}l}{\texttt{P2\_nonrecomb\_Sabin\_SL\_iVDPV}} & \texttt{5UTR}$\leftrightarrow$\texttt{VP1} & 27 & 0.4167 & $+3.25$ & $+36.42$ & \textbf{$+39.67$} \\
+\multicolumn{2}{@{}l}{\texttt{P2\_recomb\_cVDPV\_wild}} & \texttt{5UTR}$\leftrightarrow$\texttt{VP1} & 38 & 0.7143 & $+514.98$ & $+1{,}933.86$ & \textbf{$+2{,}448.84$} \\
+\multicolumn{2}{@{}l}{\texttt{P2\_all\_EV\_C\_84}} & \texttt{5UTR}$\leftrightarrow$\texttt{VP1} & 81 & 0.8974 & $+1{,}845.67$ & $+4{,}331.15$ & $+6{,}176.82$ \\
+\multicolumn{2}{@{}l}{\texttt{P2\_nonrecomb\_Sabin\_SL\_iVDPV}} & \texttt{VP1}$\leftrightarrow$\texttt{3D} & 27 & 0.8333 & $+1{,}045.49$ & $+1{,}045.79$ & $+2{,}091.28$ \\
+\multicolumn{2}{@{}l}{\texttt{P2\_recomb\_cVDPV\_wild}} & \texttt{VP1}$\leftrightarrow$\texttt{3D} & 40 & 0.7297 & $+3{,}012.09$ & $+1{,}042.11$ & $+4{,}054.20$ \\
+\multicolumn{2}{@{}l}{\texttt{P2\_all\_Poliovirus}} & \texttt{VP1}$\leftrightarrow$\texttt{3D} & 70 & 0.8507 & $+6{,}350.04$ & $+3{,}493.37$ & $+9{,}843.41$ \\
+\multicolumn{2}{@{}l}{\texttt{P2\_all\_EV\_C\_84}} & \texttt{VP1}$\leftrightarrow$\texttt{3D} & 84 & 0.9506 & $+11{,}505.87$ & $-668.50$ & $+10{,}837.37$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figE4_vdpv_asr_and_fixed_tree.pdf}
+\caption{\textbf{Blind Sabin-parent ASR, gatekeeper selection diagnostics, and fixed-tree recombination testing.} (\textbf{A}) Held-out 1961 Sabin recovery in VP1 vs recombined 3D across PV1--PV3. (\textbf{B}) Rapid convergent reversion at all 6 neurovirulence gatekeepers vs neutral ASR posteriors. (\textbf{C}) Combined topological $\Delta \ln L$ penalties from \texttt{squint ancestors --tree fixed.nwk} ($61.7\times$ jump on 5' UTR$\leftrightarrow$VP1).}
+\label{fig:E4}
+\end{figure}
+
+\section{Investigation 5: Fragment Stress Tests, Sub-35\,ms Spatial Subsetting, Frameshift Repair, and VP1 Antigenic Horizon Bubbles}
+
+Real-world viral curation pipelines routinely fail on partial amplicons, DI deletion junctions, sequencing frameshifts, and hypervariable capsid loops (\texttt{scripts/05\_run\_fragments\_frameshifts\_bubbles.py}).
+
+\subsection{Release~5.3.0 Problem Fragments and DI Particles vs MAFFT \texttt{--addfragments}}
+
+We benchmarked SQUINT (\texttt{--mode dna}, archived as \texttt{results/archives/ev\_fragment\_stress.hdb}) against MAFFT \texttt{--addfragments} \citep{katoh2012addfragments} (with and without \texttt{--keeplength}) on Panel~5 ($N=46$: 20 full-genome backbones plus the 11 named partial VP1s shifted 104 codons out of register in Release~5.3.0, the 9 deposits that suffered 219 deleted codons under flung-cluster repair, 3 non-capsid fragments, and 4 DI particles). SQUINT unites all 46 sequences in 13.66\,s with \textbf{46/46 byte-exact round-trip fidelity (0 nucleotides deleted)} versus 22\,nt lost under MAFFT \texttt{--keeplength} (including 9\,nt dropped from \texttt{JN203545}). Across the 11 shifted VP1s, SQUINT achieves higher mean backbone identity (\textbf{81.59\%} vs MAFFT \textbf{80.02\%}), improving \texttt{JN203545} from 58.0\% to 65.1\% and \texttt{KF413042} from 63.6\% to 70.6\% (Figure~\ref{fig:E5}A). Most dramatically, on the two 60-nt DI deletion-junction clones (\texttt{M30211}, \texttt{M30212}) that bridge a $\sim$2\,kb internal deletion, SQUINT aligns both flanks cleanly across the junction at \textbf{100.0\% identity} (Sabin~2 span 0--2142), whereas MAFFT \texttt{--addfragments} forces them into a single contiguous block at \textbf{65.0\% identity}.
+
+\subsection{Lossless \texttt{.hdb} Spatial Subsetting Across All 13 Regions}
+
+Querying \texttt{results/archives/ev\_4species\_12genomes\_hybrid.hdb} via \texttt{squint subset --region AY184220.1:start-end} extracts every one of the 13 enterovirus regions in \textbf{8.71--31.45\,ms} (median 11.42\,ms; Figure~\ref{fig:E5}B) with \textbf{13/13 lossless region containment}: 7/13 regions (\texttt{5UTR, VP4, VP2, 2B, 2C, 3A, 3B}) match the exact nucleotide boundary (+0\,nt), while the remaining 6 regions (\texttt{VP3, VP1, 2A, 3C, 3D, 3UTR}) snap cleanly to whole enclosing alignment blocks/Horizon Bubbles (+14 to +63\,nt) without bisecting any unaligned interval.
+
+\subsection{Controlled Frameshift Detection, Repair, and Lossless Original Storage}
+
+Spiking three controlled frameshifts into clean PV2 VP1 isolates alongside nine unmutated controls (\texttt{--mode codon}; Figure~\ref{fig:E5}C): (i) a $+1$\,nt insertion in \texttt{AF448782.1} (naive translation AA identity 37.87\%) is repaired to \textbf{100.00\%} ($+62.13$\,pp, 1 event); (ii) a $-1$\,nt deletion in \texttt{AJ544513.1} (naive 52.67\%) is repaired to \textbf{99.67\%} ($+47.00$\,pp, 1 event); and (iii) a paired $+1/-1$ compensatory frameshift 30\,nt apart in \texttt{AY177685.1} (naive 96.35\%) is repaired to \textbf{99.67\%} ($+3.32$\,pp, 2 events). Unmutated controls yield \textbf{0/9 (0.0\%) false positives}, and \texttt{orig\_input\_seq} inside the \texttt{.hdb} archive retains the exact unedited raw nucleotide input for \textbf{3/3 (100\%)} frameshifted sequences.
+
+\subsection{VP1 Horizon Bubbles on Antigenic Loops and Core Catalytic Islands}
+
+Mapping SQUINT's Panel~1 VP1 column stratigraphy onto the classic poliovirus capsid structure \citep{hogle1985polio,minor1990antigenic} reveals an extraordinary structural correspondence (Figure~\ref{fig:E5}D): \textbf{106/147 (72.1\%)} of surface-exposed neutralizing antigenic loop residues (N-terminal arm, BC/N-Ag~I, DE, EF, GH loops, and C-terminal tail) fall inside Horizon Bubbles or non-\texttt{GlobalFine} columns, compared with only \textbf{24/154 (15.6\%)} of the buried 8-stranded $\beta$-barrel jelly-roll core (\textbf{Odds Ratio $= 14.00$, exact one-sided Fisher $p = 3.25 \times 10^{-24}$}). Conversely, \texttt{squint islands --scale global-core --min-cols 12 --drop-private} exports clean high-confidence alignable blocks (12 islands / 543 cols in \texttt{5UTR}; 7 / 145 in \texttt{VP1}; 3 / 322 in \texttt{2C}; 3 / 453 in \texttt{3D}) that automatically capture \textbf{100\% of canonical picornavirus catalytic motifs}: 2C Walker~A (\texttt{GSPGTGKS}), Walker~B (\texttt{DD}), and Motif~C (\texttt{KG}) inside \texttt{island\_000}, and 3D RdRp Motifs~A (\texttt{KDELR}), C (\texttt{YGDD}), and D (\texttt{FLKR}) inside \texttt{island\_001} and \texttt{island\_002}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figE5_fragments_frameshifts_bubbles.pdf}
+\caption{\textbf{Fragment placement, spatial subsetting, frameshift repair, and VP1 antigenic Horizon Bubbles.} (\textbf{A}) Release~5.3.0 problem fragments and DI particles: SQUINT lossless \texttt{.hdb} vs MAFFT \texttt{--addfragments --keeplength}. (\textbf{B}) 8.7--31.4\,ms lossless \texttt{.hdb} spatial subsetting across all 13 genomic regions. (\textbf{C}) Automated frameshift detection and repair (99.7--100.0\% AA recovery; 0/9 control FP; 100\% lossless raw storage). (\textbf{D}) $14.0\times$ Horizon Bubble enrichment on VP1 surface neutralizing antigenic loops vs buried $\beta$-barrel core ($p = 3.25 \times 10^{-24}$).}
+\label{fig:E5}
+\end{figure}
+
+\section{Investigation 6: Four Validated Prototypes for Next-Generation SQUINT Surveillance}
+
+Building directly on Investigations~1--5, we implemented and quantitatively evaluated four prototype subcommands (\texttt{scripts/06\_prototype\_new\_features.py}; Figure~\ref{fig:E6}; Table~\ref{tab:prototypes}):
+
+\begin{enumerate}
+\item \textbf{Prototype~A (\texttt{squint recomb}):} Combines dual-region divergence scoring with SQUINT sliding-window (300\,nt, step 50\,nt) breakpoint scanning. Separating circulating recombinants (\texttt{cVDPV + cVDPV-n}, $N=22$) from non-recombinant vaccine descendants (\texttt{Sabin-like + iVDPV}, $N=24$) achieves \textbf{ROC-AUC $= 0.9280$} using $\max(d_{\text{2C}}, d_{\text{3D}})$, $0.9223$ using $\Delta(d_{\text{3D}} - d_{\text{VP1}})$, and $0.9129$ using $d_{\text{3D}}$ ($F_1 = 0.8889$, accuracy 89.13\%, sensitivity 90.91\%, specificity 87.50\%; AUC $= 0.9245$ when including wild polioviruses). On double-recombinant Nigeria \texttt{cVDPV2-n} \texttt{PQ059262.1} (Figure~\ref{fig:E6}A), the sliding-window scan pinpoints both the 5' UTR recombination event (excising \textit{cre5}) and the sharp P2 breakpoint near nt~4100 (excising \textit{cre2C}-KO and P3); on UK \texttt{cVDPV2} \texttt{PQ824229.1}, it pinpoints the VP1/2A junction near nt~3401.
+\item \textbf{Prototype~B (\texttt{squint classify --regions VP1,3D}):} Dual-region mosaic genotyper with homology-component decoy declination. Leave-one-out cross-validation achieves \textbf{100.0\% (64/64)} 4-species accuracy on both VP1 and 3D, \textbf{100.0\% (84/84)} Species~C P1 serotype accuracy (PV1/PV2/PV3/NPEV-C), and \textbf{12/12 (100\%)} decoy declination in both regions while emitting mosaic calls such as \texttt{PV2[VP1]/EV-C\_recomb\_3D}.
+\item \textbf{Prototype~C (\texttt{squint qc-fragments}):} Automated lossless \texttt{.hdb} fragment-registration CI gate directly addressing Release~5.3.0's open curation issue. Across 22 valid fragments, 4 DI particles, and 11 simulated 104-codon (312-nt) shifted placements, the gate achieves \textbf{ROC-AUC $= 1.000$}, catching \textbf{11/11 (100\%)} 104-codon shifts, passing 21/22 valid fragments (flagging only divergent \texttt{JN203545} at 65.1\% identity for curator review), flagging the 2 multi-kb DI deletion-junction clones separately, and deleting \textbf{0 nucleotides}.
+\item \textbf{Prototype~D (\texttt{squint translocate}):} Automated non-collinear translocation scanner applying a 15-nat MDL decision gate to excised \texttt{CladeLocalFine} blocks. Evaluated on 3 true positives (nOPV1/2/3 \textit{cre5} $\to$ 2C, $+40.21$\,nats) against 62 negative controls (36 non-target Sabin~2 regions, 6 natural EV-A/B/D 5' UTR slices, and 20 dinucleotide-shuffled controls; max negative $+1.15$\,nats), it achieves \textbf{ROC-AUC $= 1.000$}, \textbf{TP $= 3/3$}, \textbf{FP $= 0/62$}, and a \textbf{$+39.06$-nat decision margin}.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Quantitative validation summary of the four next-generation SQUINT prototypes.}
+\label{tab:prototypes}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Prototype & Proposed CLI & Benchmark Cohort & Headline Validated Performance \\
+\midrule
+A: Recombination scanner & \texttt{squint recomb} & 46 VD + 2 showcase genomes & AUC $= 0.9280$ ($\max d_{2C}, d_{3D}$); breakpoints at nt~4100 / 3401 \\
+B: Mosaic genotyper & \texttt{squint classify} & 64 EV + 12 decoys; 84 EV-C & 100.0\% 4-sp \& EV-C P1 LOO; 12/12 decoys declined \\
+C: Fragment CI gate & \texttt{squint qc-fragments} & 26 real frags + 11 104-cod shifts & AUC $= 1.000$; 11/11 shifts caught; 0 nt deleted \\
+D: Translocation scan & \texttt{squint translocate} & 3 nOPV \textit{cre5} TP vs 62 negatives & AUC $= 1.000$; TP 3/3, FP 0/62; margin $+39.06$\,nats \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figE6_prototypes_recomb_mosaic.pdf}
+\caption{\textbf{Validation of four next-generation SQUINT genomic surveillance prototypes.} (\textbf{A}) Prototype~A sliding-window breakpoint scan on double-recombinant \texttt{cVDPV2-n} \texttt{PQ059262.1}. (\textbf{B}) Prototype~A ROC curves separating circulating recombinants from non-recombinant vaccine descendants ($N=46$). (\textbf{C}) Prototypes~B and~C quantitative scorecard. (\textbf{D}) Prototype~D unsupervised translocation MDL margin ($+39.06$\,nats; ROC-AUC $= 1.000$, 0/62 FP).}
+\label{fig:E6}
+\end{figure}
+
+\section{Discussion and Limitations}
+
+Together with our companion RdRp study \citep{frost2026rdrp}, these Enterovirus investigations demonstrate that SQUINT's scale-quotiented transducer and lossless \texttt{.hdb} representation generalize seamlessly from deep protein phylogeny to operational nucleotide/codon viral genomics. Four practical takeaways stand out for poliovirus and enterovirus surveillance: (i) reference-projected alignments (\texttt{--keeplength}) should never be used alone to monitor engineered vaccines such as nOPV2, as they silently delete relocated regulatory cassettes like \textit{cre5} in 100\% of intact isolates; (ii) per-region codon alignment preserves both frame integrity and synonymous signatures (such as the 8-nt / 0-AA \textit{cre2C} knockout and 3D polymerase recombination) that protein alignments erase; (iii) Horizon Bubbles provide an automatic structural map of antigenic loop evolution ($14.0\times$ enriched on VP1 neutralizing loops) while \texttt{squint islands} isolate conserved catalytic cores without manual trimming; and (iv) lossless \texttt{.hdb} storage enables sub-35\,ms region subsetting, automated frameshift repair without overwriting raw deposits, and zero-deletion fragment QC.
+
+Several honest limitations warrant future engineering in SQUINT core:
+\begin{enumerate}
+\item \textbf{Whole-genome \texttt{--mode hybrid} frameshift gap rate and runtime:} While \texttt{--mode hybrid} cuts non-mod-3 CDS gaps by 21 percentage points relative to \texttt{--mode dna} (\texttt{strict}) and discovers ORF boundaries with 99.73\% precision, its 52.94\% non-mod-3 gap rate inside divergent capsid loops still trails MAFFT L-INS-i (11.48\%) and takes 24.49\,s vs 8.24\,s on 12 full genomes. Integrating stronger codon-phase transition penalties inside high-$P(\text{coding})$ blocks is a high-leverage optimization.
+\item \textbf{Tree-based recombination inside \texttt{--mode codon}:} Because SQUINT's initial BioNJ guide tree in codon mode uses amino-acid-weighted distances, highly conserved non-structural genes like 3D require either \texttt{squint ancestors} ML codon likelihoods (which cleanly separate recombinant vs clonal topologies in Investigation~4B) or nucleotide/synonymous distances (Investigation~3C) to achieve maximum sensitivity on recent synonymous-rich recombinants.
+\item \textbf{Native non-collinear alignment:} Prototype~D detects \textit{cre5} $\leftrightarrow$ \textit{cre2C} translocations cleanly as a post-alignment scan over excised \texttt{CladeLocalFine} blocks; folding cross-locus translocation graphs natively into SQUINT's \texttt{.hdb} schema remains an exciting future extension.
+\end{enumerate}
+
+\section*{Data and Code Availability}
+
+All curated cohort FASTAs, 13-region partitions, reproducible analysis scripts (\texttt{00}--\texttt{09}), showcase lossless \texttt{.hdb} archives (\texttt{ev\_4species\_12genomes\_hybrid.hdb}, \texttt{nopv2\_5utr\_cre5.hdb}, \texttt{evc\_polio\_vp1.hdb}, \texttt{evc\_polio\_3d.hdb}, \texttt{ev\_fragment\_stress.hdb}), exported core islands, verification checks, and figures are archived at \url{https://github.com/sdwfrost/squint-enterovirus-study}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

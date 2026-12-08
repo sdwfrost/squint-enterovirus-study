@@ -1,0 +1,275 @@
+version	accession	species	virus_group	virus_type	poliovirus_classification	sequence_scope	sequence_length_nt	collection_year_earliest	country	isolate_name	panels
+AB162760.1	AB162760	EV-C	poliovirus	PV2		other_fragment	665		Japan	P-1839/PV2/Kanagawa/2002	panel5_fragment_stress
+AB162761.1	AB162761	EV-C	poliovirus	PV2		other_fragment	672		Japan	P-2293/PV2/Kanagawa/2003	panel5_fragment_stress
+AB180070.1	AB180070	EV-C	poliovirus	PV1	cVDPV	complete_genome	7440		Philippines	Mindanao-01-1	panel4_asr_PV1
+AF405662.1	AF405662	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441			HAI01008C2	panel2_evc_polio_recomb,panel4_asr_PV1,panel5_fragment_stress
+AF405669.1	AF405669	EV-C	poliovirus	PV1	cVDPV	complete_genome	7442			HAI00003	panel4_asr_PV1
+AF405672.1	AF405672	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441			DOR01002	panel2_evc_polio_recomb
+AF405678.1	AF405678	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441			DOR00042	panel4_asr_PV1
+AF405684.1	AF405684	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441			DOR00028	panel2_evc_polio_recomb
+AF405685.1	AF405685	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441			DOR00023C	panel4_asr_PV1
+AF448782.1	AF448782	EV-C	poliovirus	PV2	cVDPV	complete_genome	7439				panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2,panel5_fragment_stress
+AF462419.1	AF462419	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7441			RUS-1161-96-001	panel2_evc_polio_recomb,panel4_asr_PV1
+AF465511.1	AF465511	EV-C	non_polio_enterovirus	CVA13		unknown	7458				panel1_ev_genus,panel2_evc_polio_recomb
+AF465514.1	AF465514	EV-C	non_polio_enterovirus	CVA20		unknown	7436				panel1_ev_genus,panel2_evc_polio_recomb
+AF465515.1	AF465515	EV-C	non_polio_enterovirus	CVA21		unknown	7405				panel1_ev_genus,panel2_evc_polio_recomb
+AF499636.1	AF499636	EV-C	non_polio_enterovirus	CVA11		unknown	7453				panel2_evc_polio_recomb
+AF499641.1	AF499641	EV-C	non_polio_enterovirus	CVA19		unknown	7410				panel5_fragment_stress
+AF499643.1	AF499643	EV-C	non_polio_enterovirus	CVA22		unknown	7406				panel5_fragment_stress
+AF538840.1	AF538840	EV-C	poliovirus	PV1	iVDPV	complete_genome	7443			TCDCE01-135	panel2_evc_polio_recomb,panel4_asr_PV1
+AJ544513.1	AJ544513	EV-C	poliovirus	PV2	iVDPV	complete_genome	7439		United Kingdom	102050	panel2_evc_polio_recomb,panel4_asr_PV2
+AY177685.1	AY177685	EV-C	poliovirus	PV2	iVDPV	complete_genome	7439				panel2_evc_polio_recomb,panel4_asr_PV2
+AY184219.1	AY184219	EV-C	poliovirus	PV1	Sabin	complete_genome	7441				panel1_ev_genus,panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV1,panel5_fragment_stress,panel6_hybrid_genomes
+AY184220.1	AY184220	EV-C	poliovirus	PV2	Sabin	complete_genome	7439				panel1_ev_genus,panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2,panel5_fragment_stress,panel6_hybrid_genomes
+AY184221.1	AY184221	EV-C	poliovirus	PV3	Sabin	complete_genome	7432				panel1_ev_genus,panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV3,panel5_fragment_stress,panel6_hybrid_genomes
+AY238473.1	AY238473	EV-C	poliovirus	PV2	wild	complete_genome	7440				panel2_evc_polio_recomb,panel4_asr_PV2
+AY278552.1	AY278552	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7439			P2S/Mog65-2 (20077)	panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+AY278553.1	AY278553	EV-C	poliovirus	PV1	wild	complete_genome	7436			P1W/Bar65 (19276)	panel2_evc_polio_recomb,panel4_asr_PV1
+AY518711.1	AY518711	EV-C	poliovirus	PV1	wild	complete_genome	7426		China	CHN-Fujian/88-3; CHN-6313FJ88	panel2_evc_polio_recomb,panel4_asr_PV1
+AY518722.1	AY518722	EV-C	poliovirus	PV1	wild	complete_genome	7443		China	CHN-Jiangxi/89-1; CHN-1340JX89	panel1_ev_genus
+AY928383.1	AY928383	EV-C	poliovirus	PV1	iVDPV	complete_genome	7433			d261-2002037607	panel4_asr_PV1
+AY928386.1	AY928386	EV-C	poliovirus	PV1	iVDPV	complete_genome	7432			d179-2002037605	panel2_evc_polio_recomb
+AY942641.1	AY942641	Other	non_polio_enterovirus			unknown	619		India	India.AHC/Pune6-03	panel5_fragment_stress
+AY960848.1	AY960848	EV-C	poliovirus	PV1	wild	other_fragment	1723			KatsGRE1996	panel5_fragment_stress
+AY960849.1	AY960849	EV-C	poliovirus	PV1	wild	other_fragment	1723			Hal1996GRE	panel5_fragment_stress
+AY962577.1	AY962577	EV-C	poliovirus	PV1	wild	other_fragment	226			Kats1996GRE	panel5_fragment_stress
+CS406482.1	CS406482	EV-C	poliovirus	PV2	wild	complete_genome	7439				panel4_asr_PV2
+D00625.1	D00625	EV-C	poliovirus	PV2	wild	complete_genome	7434				panel2_evc_polio_recomb
+D90457.1	D90457	EV-C	non_polio_enterovirus	CVA24		unknown	7461			EH24/70	panel1_ev_genus,panel2_evc_polio_recomb,panel5_fragment_stress,panel6_hybrid_genomes
+DD214217.1	DD214217	EV-C	poliovirus	PV2	wild	other_fragment	7440				panel4_asr_PV2
+DD214218.1	DD214218	EV-C	poliovirus	PV3	wild	other_fragment	7431				panel2_evc_polio_recomb,panel4_asr_PV3,panel5_fragment_stress
+DD214224.1	DD214224	EV-C	poliovirus	PV3	Sabin-like	other_fragment	7432				panel2_evc_polio_recomb,panel4_asr_PV3
+DQ370161.1	DQ370161	EV-C	non_polio_enterovirus	CVA24		unknown	653		Morocco		panel5_fragment_stress
+DQ995643.1	DQ995643	EV-C	non_polio_enterovirus	CVA13		unknown	7458		Bangladesh		panel3_nopv2_cre
+DQ995644.1	DQ995644	EV-C	non_polio_enterovirus	CVA13		unknown	7458		USA		panel1_ev_genus,panel2_evc_polio_recomb
+DQ995648.1	DQ995648	EV-C	non_polio_enterovirus	CVA22		unknown	7402		USA		panel5_fragment_stress
+EF015017.1	EF015017	EV-C	non_polio_enterovirus	CVA20		unknown	7440		Bangladesh		panel3_nopv2_cre
+EF015019.1	EF015019	EV-C	non_polio_enterovirus	CVA20		unknown	7439		South Africa		panel1_ev_genus,panel2_evc_polio_recomb
+EF015040.1	EF015040	EV-C	non_polio_enterovirus	CVA24		unknown	7459		USA		panel1_ev_genus,panel2_evc_polio_recomb,panel5_fragment_stress
+EF555644.1	EF555644	EV-C	non_polio_enterovirus	EV-C99		unknown	7447				panel5_fragment_stress
+EF682347.1	EF682347	EV-C	poliovirus	PV1	iVDPV	complete_genome	7415		USA		panel4_asr_PV1
+EF682349.1	EF682349	EV-C	poliovirus	PV1	iVDPV	complete_genome	7415		USA		panel2_evc_polio_recomb
+EF682352.1	EF682352	EV-C	poliovirus	PV1	iVDPV	complete_genome	7415		USA		panel4_asr_PV1
+EF682355.1	EF682355	EV-C	poliovirus	PV1	cVDPV	complete_genome	7415		USA		panel2_evc_polio_recomb,panel4_asr_PV1
+EF682359.1	EF682359	EV-C	poliovirus	PV1	iVDPV	complete_genome	7441		USA		panel2_evc_polio_recomb,panel4_asr_PV1
+EU566934.1	EU566934	EV-C	poliovirus	PV2	iVDPV	complete_genome	7438		Spain	AC3-M1	panel4_asr_PV2
+EU566937.1	EU566937	EV-C	poliovirus	PV2	iVDPV	complete_genome	7438		Spain	AC3-M4	panel2_evc_polio_recomb
+EU566939.1	EU566939	EV-C	poliovirus	PV2	iVDPV	complete_genome	7438		Spain	AC2-M1	panel4_asr_PV2
+EU566943.1	EU566943	EV-C	poliovirus	PV2	iVDPV	complete_genome	7438		Spain	PC-M3	panel4_asr_PV2
+EU566945.1	EU566945	EV-C	poliovirus	PV2	iVDPV	complete_genome	7438		Spain	PC-M5	panel2_evc_polio_recomb
+EU566948.1	EU566948	EV-C	poliovirus	PV2	iVDPV	complete_genome	7438		Spain	PC-M8	panel4_asr_PV2
+EU703812.1	EU703812	EV-A	non_polio_enterovirus	EV-A71		unknown	7405		China		panel1_ev_genus,panel6_hybrid_genomes
+EU794963.1	EU794963	EV-C	poliovirus	PV1	iVDPV	complete_genome	7393			A449	panel4_asr_PV1
+FJ769378.1	FJ769378	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441		China		panel4_asr_PV1
+FJ769379.1	FJ769379	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441		China		panel2_evc_polio_recomb
+FJ769385.1	FJ769385	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441		China		panel4_asr_PV1
+FJ859062.1	FJ859062	EV-C	poliovirus	PV1	cVDPV	complete_genome	7441		China	10094c	panel2_evc_polio_recomb
+HQ662313.1	HQ662313	EV-C	non_polio_enterovirus	CVA19		unknown	355		India		panel5_fragment_stress
+HQ662314.1	HQ662314	EV-C	non_polio_enterovirus	CVA19		unknown	355		India		panel5_fragment_stress
+HQ738291.1	HQ738291	EV-C	poliovirus	PV3	cVDPV	other_fragment	7432		Madagascar	V3-TUL	panel2_evc_polio_recomb,panel4_asr_PV3
+HQ738296.1	HQ738296	EV-C	poliovirus	PV3	cVDPV	other_fragment	7397		Madagascar	V3-Tul.1	panel2_evc_polio_recomb,panel4_asr_PV3
+HQ738297.1	HQ738297	EV-C	poliovirus	PV3	cVDPV	other_fragment	7397		Madagascar	V3-Tul.2	panel4_asr_PV3
+HQ738298.1	HQ738298	EV-C	poliovirus	PV3	cVDPV	other_fragment	7397		Madagascar	V3-Tul.3	panel2_evc_polio_recomb,panel4_asr_PV3
+HQ738299.1	HQ738299	EV-C	poliovirus	PV3	cVDPV	other_fragment	7397		Madagascar	V3-Tul.4	panel2_evc_polio_recomb,panel4_asr_PV3
+HQ738300.1	HQ738300	EV-C	poliovirus	PV3	cVDPV	other_fragment	7397		Madagascar	V3-Tul.5	panel4_asr_PV3
+HQ738301.1	HQ738301	EV-C	poliovirus	PV3	cVDPV	other_fragment	7397		Madagascar	V3-Tul.6	panel2_evc_polio_recomb,panel4_asr_PV3
+HQ738302.1	HQ738302	EV-C	poliovirus	PV3	cVDPV	other_fragment	7397		Madagascar	V3-Tul.7	panel2_evc_polio_recomb,panel4_asr_PV3
+JF838278.2	JF838278	EV-C	poliovirus	PV1	wild	complete_genome	7443		Republic of the Congo	PV1-RC2010-45	panel2_evc_polio_recomb,panel4_asr_PV1
+JN203545.1	JN203545	EV-C	non_polio_enterovirus	CVA17		unknown	338		India	N-142	panel5_fragment_stress
+JN256061.1	JN256061	EV-A	non_polio_enterovirus	EV-A71		unknown	7404		China		panel1_ev_genus,panel6_hybrid_genomes
+JN393197.1	JN393197	EV-C	poliovirus	PV1	wild	other_fragment	633		Ghana	GHA-NOR-EMA-08-005	panel5_fragment_stress
+JN393203.1	JN393203	EV-C	poliovirus	PV1	wild	other_fragment	633		Ghana	GHA-NOR-TKD-08-003	panel5_fragment_stress
+JX274992.2	JX274992	EV-C	poliovirus	PV2	cVDPV	complete_genome	7435		Nigeria	KNS06-03	panel2_evc_polio_recomb
+JX275034.2	JX275034	EV-C	poliovirus	PV2	cVDPV	complete_genome	7434		Nigeria	BAS07-01	panel4_asr_PV2
+JX275089.2	JX275089	EV-C	poliovirus	PV2	cVDPV	complete_genome	7442		Nigeria	SOS07-02	panel2_evc_polio_recomb
+JX275103.2	JX275103	EV-C	poliovirus	PV2	cVDPV	complete_genome	7433		Nigeria	KNS08-01	panel4_asr_PV2
+JX275137.2	JX275137	EV-C	poliovirus	PV2	cVDPV	complete_genome	7433		Nigeria	ZAS08-05	panel3_nopv2_cre
+JX275172.2	JX275172	EV-C	poliovirus	PV2	cVDPV	complete_genome	7435		Nigeria	NIS09-02	panel4_asr_PV2
+JX275187.2	JX275187	EV-C	poliovirus	PV2	cVDPV	complete_genome	7439		Nigeria	YBS09-01	panel2_evc_polio_recomb
+JX275240.2	JX275240	EV-C	poliovirus	PV2	cVDPV	complete_genome	7439		Nigeria	KNS09-16	panel4_asr_PV2
+JX275281.2	JX275281	EV-C	poliovirus	PV2	cVDPV	complete_genome	7439		Nigeria	KNS09-30	panel2_evc_polio_recomb
+JX275314.2	JX275314	EV-C	poliovirus	PV2	cVDPV	complete_genome	7439		Nigeria	SOS09-05	panel4_asr_PV2
+JX417882.1	JX417882	EV-C	non_polio_enterovirus	EV-C99		unknown	909		Cameroon	EV-C99 DOU-064	panel5_fragment_stress
+JX417883.1	JX417883	EV-C	non_polio_enterovirus	EV-C99		unknown	909		Cameroon	EV-C99 DOU-291	panel5_fragment_stress
+JX476165.2	JX476165	EV-B	non_polio_enterovirus	CVB3		unknown	7400		India	NIV09001C4LVH5	panel1_ev_genus,panel6_hybrid_genomes
+JX476166.2	JX476166	EV-B	non_polio_enterovirus	CVB3		unknown	7399		India	NIV1021241LV380	panel5_fragment_stress
+JX678882.1	JX678882	EV-A	non_polio_enterovirus	EV-A71		unknown	7405		China		panel1_ev_genus,panel6_hybrid_genomes
+KF412911.1	KF412911	EV-B	non_polio_enterovirus	E33		unknown	315		India	NIV43042	panel5_fragment_stress
+KF413004.1	KF413004	EV-C	non_polio_enterovirus	CVA22		unknown	377		India	NIV0913301	panel5_fragment_stress
+KF413005.1	KF413005	EV-C	non_polio_enterovirus	CVA22		unknown	368		India	NIV0913735	panel5_fragment_stress
+KF413019.1	KF413019	EV-C	non_polio_enterovirus	CVA22		unknown	552		India	NIV0916012	panel5_fragment_stress
+KF413042.1	KF413042	EV-B	non_polio_enterovirus	E17		unknown	404		India	NIV0512511	panel5_fragment_stress
+KF413049.1	KF413049	EV-C	non_polio_enterovirus	CVA1		unknown	359		India	NIV0512482	panel5_fragment_stress
+KF413052.1	KF413052	EV-C	non_polio_enterovirus	CVA19		unknown	329		India	NIV0512501	panel5_fragment_stress
+KJ155495.1	KJ155495	EV-C	poliovirus	PV1	wild	complete_genome	7443		Egypt	EGY1218587	panel2_evc_polio_recomb,panel4_asr_PV1
+KJ170444.1	KJ170444	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7388		Nigeria		panel4_asr_PV1
+KJ170467.1	KJ170467	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7388		Nigeria		panel4_asr_PV1
+KJ170483.1	KJ170483	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7388		Nigeria		panel2_evc_polio_recomb
+KJ170490.1	KJ170490	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7388		Nigeria		panel4_asr_PV1
+KJ170514.1	KJ170514	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7388		Nigeria		panel4_asr_PV1
+KJ170582.1	KJ170582	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7379		Nigeria		panel2_evc_polio_recomb
+KJ170598.1	KJ170598	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7379		Nigeria		panel4_asr_PV3
+KJ170621.1	KJ170621	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7379		Nigeria		panel4_asr_PV3
+KJ170637.1	KJ170637	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7379		Nigeria		panel2_evc_polio_recomb
+KJ170644.1	KJ170644	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7379		Nigeria		panel4_asr_PV3
+KJ170668.1	KJ170668	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7379		Nigeria		panel4_asr_PV3
+KJ857507.1	KJ857507	EV-C	non_polio_enterovirus	EV-C99		unknown	7454		China	YT23/SD/CHN/11	panel1_ev_genus,panel2_evc_polio_recomb,panel3_nopv2_cre
+KM851227.1	KM851227	EV-D	non_polio_enterovirus	EV-D68		unknown	7311		USA		panel1_ev_genus,panel6_hybrid_genomes
+KP247597.1	KP247597	EV-C	poliovirus	PV3	wild	other_fragment	7429		United Kingdom		panel2_evc_polio_recomb,panel4_asr_PV3,panel5_fragment_stress
+KU598884.1	KU598884	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7419		Russia	AK_37721	panel2_evc_polio_recomb
+KX162680.1	KX162680	EV-C	poliovirus	PV1	wild	complete_genome	7431		Cameroon		panel2_evc_polio_recomb,panel4_asr_PV1
+LY501105.1	LY501105	EV-C	poliovirus	PV2	wild	other_fragment	7502				panel1_ev_genus,panel4_asr_PV2
+LZ216100.1	LZ216100	EV-C	poliovirus	PV2	wild	other_fragment	7502				panel2_evc_polio_recomb
+M12197.1	M12197	EV-C	poliovirus	PV2	wild	complete_genome	7440				panel4_asr_PV2
+M29182.1	M29182	EV-C	poliovirus	PV1	defective-interfering particle	other_fragment	111				panel5_fragment_stress
+M29183.1	M29183	EV-C	poliovirus	PV1	defective-interfering particle	other_fragment	179				panel5_fragment_stress
+M30211.1	M30211	EV-C	poliovirus		defective-interfering particle	other_fragment	60				panel5_fragment_stress
+M30212.1	M30212	EV-C	poliovirus		defective-interfering particle	other_fragment	60				panel5_fragment_stress
+MA783942.1	MA783942	EV-C	non_polio_enterovirus	CVA11		unknown	7453				panel1_ev_genus,panel3_nopv2_cre
+MG451807.1	MG451807	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7381		United Kingdom	Env_2016_Sep_PV3	panel2_evc_polio_recomb,panel4_asr_PV3
+MG571844.1	MG571844	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7384		Venezuela		panel2_evc_polio_recomb,panel4_asr_PV1
+MH005790.1	MH005790	EV-B	non_polio_enterovirus	E11		unknown	7411		Ghana		panel1_ev_genus
+MH005791.1	MH005791	EV-B	non_polio_enterovirus	E6		unknown	7385		Ghana		panel1_ev_genus
+MH118027.1	MH118027	EV-A	non_polio_enterovirus	CVA16		unknown	7403		India		panel1_ev_genus
+MH752987.1	MH752987	EV-B	non_polio_enterovirus	CVA9		unknown	7408		USA		panel1_ev_genus
+MH752988.1	MH752988	EV-B	non_polio_enterovirus	CVB5		unknown	7307		USA		panel1_ev_genus
+MH836323.1	MH836323	EV-B	non_polio_enterovirus	CVB3		unknown	7399		China	XZ2011028	panel1_ev_genus,panel6_hybrid_genomes
+MK000148.1	MK000148	EV-B	non_polio_enterovirus	E19		unknown	7417		Haiti		panel1_ev_genus
+MK000171.1	MK000171	EV-B	non_polio_enterovirus	E6		unknown	7373		Haiti		panel1_ev_genus
+MK000200.1	MK000200	EV-B	non_polio_enterovirus	E11		unknown	7396		Haiti		panel1_ev_genus,panel5_fragment_stress
+MK000219.1	MK000219	EV-B	non_polio_enterovirus	E19		unknown	7362		Haiti		panel1_ev_genus
+MK000227.1	MK000227	EV-B	non_polio_enterovirus	E6		unknown	7352		Haiti		panel1_ev_genus
+MK106189.1	MK106189	EV-A	non_polio_enterovirus	CVA6		unknown	7433		China		panel1_ev_genus
+MK652137.1	MK652137	EV-B	non_polio_enterovirus	E11		unknown	7344		USA		panel1_ev_genus
+MK652138.1	MK652138	EV-B	non_polio_enterovirus	CVB3		unknown	7331		USA		panel1_ev_genus,panel6_hybrid_genomes
+MK652140.1	MK652140	EV-A	non_polio_enterovirus	CVA6		unknown	7332		Venezuela		panel1_ev_genus
+MN240492.1	MN240492	EV-D	non_polio_enterovirus	EV-D68		unknown	7341		USA		panel1_ev_genus
+MN240502.1	MN240502	EV-D	non_polio_enterovirus	EV-D68		unknown	7333		USA		panel1_ev_genus
+MN240511.1	MN240511	EV-D	non_polio_enterovirus	EV-D68		unknown	7333		USA		panel1_ev_genus
+MN245982.1	MN245982	EV-D	non_polio_enterovirus	EV-D68		unknown	7324		USA		panel1_ev_genus
+MN245993.1	MN245993	EV-D	non_polio_enterovirus	EV-D68		unknown	7324		USA		panel1_ev_genus
+MN246005.1	MN246005	EV-D	non_polio_enterovirus	EV-D68		unknown	7324		USA		panel1_ev_genus
+MN246017.1	MN246017	EV-D	non_polio_enterovirus	EV-D68		unknown	7324		USA		panel1_ev_genus
+MN259108.1	MN259108	EV-D	non_polio_enterovirus	EV-D68		unknown	7317		USA		panel1_ev_genus
+MN259118.1	MN259118	EV-D	non_polio_enterovirus	EV-D68		unknown	7319		USA		panel1_ev_genus
+MN654096.1	MN654096	EV-C	poliovirus	PV2	nOPV	complete_genome	7439				panel3_nopv2_cre
+MN845787.1	MN845787	EV-A	non_polio_enterovirus	CVA6		unknown	7434		China	200/CQ/CHN/2016	panel1_ev_genus
+MN845839.1	MN845839	EV-A	non_polio_enterovirus	CVA6		unknown	7434		China	54343/HeB/CHN/2017	panel1_ev_genus
+MN888086.1	MN888086	EV-C	poliovirus	PV1	Sabin-like	vp1_partial	248		Mozambique		panel5_fragment_stress
+MT081375.1	MT081375	EV-A	non_polio_enterovirus	EV-A71		unknown	7408		USA		panel1_ev_genus,panel6_hybrid_genomes
+MT175706.1	MT175706	EV-C	non_polio_enterovirus	CVA19		unknown	7409		China		panel2_evc_polio_recomb
+MT211988.1	MT211988	EV-A	non_polio_enterovirus	CVA16		unknown	7408		China	AH17-18/AH/East/CHN/2017-02-12	panel1_ev_genus
+MT212004.1	MT212004	EV-A	non_polio_enterovirus	CVA16		unknown	7408		China	HAN17-66/HaN/South/CHN/2017-12-11	panel1_ev_genus
+MT212021.1	MT212021	EV-A	non_polio_enterovirus	CVA16		unknown	7409		China	QH17-104/QH/West/CHN/2017-10-13	panel1_ev_genus
+MT347977.1	MT347977	EV-A	non_polio_enterovirus	CVA10		unknown	7411		USA		panel1_ev_genus
+MW929238.1	MW929238	EV-A	non_polio_enterovirus	CVA10		unknown	7412		China	BS17-78	panel1_ev_genus
+MW929261.1	MW929261	EV-A	non_polio_enterovirus	CVA10		unknown	7412		China	JD19-57	panel1_ev_genus
+MW929283.1	MW929283	EV-A	non_polio_enterovirus	CVA10		unknown	7412		China	QP17-33	panel1_ev_genus
+MZ245455.1	MZ245455	EV-C	poliovirus	PV2	nOPV	complete_genome	7500		USA		panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+OM885385.1	OM885385	EV-B	non_polio_enterovirus	CVA9		unknown	7453		China	05/2015/GS/China	panel1_ev_genus
+ON207141.1	ON207141	EV-C	poliovirus	PV3	iVDPV	complete_genome	7430		China	CHN15017-1	panel2_evc_polio_recomb,panel4_asr_PV3
+ON207152.1	ON207152	EV-C	poliovirus	PV3	iVDPV	complete_genome	7430		China	CHN15017-12	panel4_asr_PV3
+ON596341.1	ON596341	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7439		Nigeria	NIE/JIG/17-1	panel4_asr_PV2
+ON596416.1	ON596416	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7439		Nigeria	NIE/17-12	panel4_asr_PV2
+OP137283.1	OP137283	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7430		Israel	SL3_ISR_1988-25a	panel4_asr_PV3
+OP137289.1	OP137289	EV-C	poliovirus	PV3	wild	complete_genome	7434		Israel	WPV3_ISR_1975-21	panel4_asr_PV3
+OP137291.1	OP137291	EV-C	poliovirus	PV3	wild	complete_genome	7436		Israel	WPV3_ISR_1975-24	panel2_evc_polio_recomb
+OP137299.1	OP137299	EV-C	poliovirus	PV3	wild	complete_genome	7435		Israel	WPV3_ISR_1975-67	panel4_asr_PV3
+OP137304.1	OP137304	EV-C	poliovirus	PV3	wild	complete_genome	7433		Israel	WPV3_ISR_1976-12a	panel1_ev_genus,panel2_evc_polio_recomb
+OP137309.1	OP137309	EV-C	poliovirus	PV3	wild	complete_genome	7423		Israel	WPV3_ISR_1976-84	panel4_asr_PV3
+OP137317.1	OP137317	EV-C	poliovirus	PV3	wild	complete_genome	7435		Israel	WPV3_ISR_1979-41	panel2_evc_polio_recomb
+OP137319.1	OP137319	EV-C	poliovirus	PV3	wild	complete_genome	7436		Israel	WPV3_ISR_1979-82	panel4_asr_PV3
+OP267493.1	OP267493	EV-D	non_polio_enterovirus	EV-D68		unknown	7417		France	CF_520411_FRA_2021	panel1_ev_genus,panel6_hybrid_genomes
+OP267505.1	OP267505	EV-D	non_polio_enterovirus	EV-D68		unknown	7371		France	CF_582086_FRA_2021	panel1_ev_genus,panel6_hybrid_genomes
+OP267514.1	OP267514	EV-D	non_polio_enterovirus	EV-D68		unknown	7392		France	CF_592733_FRA_2021	panel1_ev_genus,panel6_hybrid_genomes
+OP410393.1	OP410393	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7353		United Kingdom	ENV_UNK_LON_NEW_BEC_22_029_F4	panel4_asr_PV2
+OP672300.1	OP672300	EV-B	non_polio_enterovirus	CVB5		unknown	7418		China		panel1_ev_genus,panel6_hybrid_genomes
+OP672306.1	OP672306	EV-B	non_polio_enterovirus	CVB5		unknown	7397		China		panel1_ev_genus
+OQ466571.1	OQ466571	EV-C	poliovirus	PV3	iVDPV	complete_genome	7431		China	Day208-6	panel2_evc_polio_recomb
+OQ466575.1	OQ466575	EV-C	poliovirus	PV3	iVDPV	complete_genome	7431		China	Day115-8	panel4_asr_PV3
+OQ466585.1	OQ466585	EV-C	poliovirus	PV3	iVDPV	complete_genome	7432		China	Day45-3	panel4_asr_PV3
+OQ466589.1	OQ466589	EV-C	poliovirus	PV3	iVDPV	complete_genome	7432		China	Day38-4	panel2_evc_polio_recomb
+OQ466596.1	OQ466596	EV-C	poliovirus	PV3	iVDPV	complete_genome	7432		China	Day11-8	panel4_asr_PV3
+OQ791547.1	OQ791547	EV-C	non_polio_enterovirus	EV-C99		unknown	7416		USA	EV-C99/USA/10H3/2013	panel5_fragment_stress
+OR129532.1	OR129532	EV-C	poliovirus	PV1	wild	complete_genome	7354	1945	USA		panel2_evc_polio_recomb,panel4_asr_PV1,panel5_fragment_stress
+OR129534.1	OR129534	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7358	1945	USA		panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+OR230416.1	OR230416	EV-D	non_polio_enterovirus	EV-D68		unknown	7348		USA	USA/2020-23452	panel1_ev_genus
+OR230426.1	OR230426	EV-D	non_polio_enterovirus	EV-D68		unknown	7348		USA	USA/2020-23464	panel1_ev_genus
+OR253701.1	OR253701	EV-C	poliovirus	PV1	nOPV	complete_genome	7506		USA	nOPV1	panel2_evc_polio_recomb,panel3_nopv2_cre
+OR253702.1	OR253702	EV-C	poliovirus	PV3	nOPV	complete_genome	7497		USA	nOPV3	panel2_evc_polio_recomb,panel3_nopv2_cre
+OR726589.1	OR726589	EV-C	non_polio_enterovirus	CVA21		unknown	7392		USA		panel3_nopv2_cre
+OR833060.1	OR833060	EV-C	non_polio_enterovirus	CVA21		unknown	7393		USA		panel1_ev_genus,panel2_evc_polio_recomb
+PP157596.1	PP157596	EV-D	non_polio_enterovirus	EV-D68		unknown	7348		USA	USA/2020-23336	panel1_ev_genus
+PP348560.1	PP348560	EV-C	poliovirus	PV3	Sabin-like	complete_genome	7456		Brazil	53459RJ24-BR	panel4_asr_PV3
+PP533222.1	PP533222	EV-C	poliovirus	PV3	iVDPV	complete_genome	7431		Tunisia	S396/19	panel2_evc_polio_recomb,panel4_asr_PV3
+PP756351.1	PP756351	EV-C	non_polio_enterovirus	CVA22		unknown	7403		France		panel2_evc_polio_recomb
+PP756357.1	PP756357	EV-C	non_polio_enterovirus	CVA19		unknown	7403		France		panel5_fragment_stress
+PP756360.1	PP756360	EV-C	non_polio_enterovirus	CVA1		unknown	7396		France		panel2_evc_polio_recomb,panel5_fragment_stress
+PQ059262.1	PQ059262	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel3_nopv2_cre
+PQ059263.1	PQ059263	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel3_nopv2_cre
+PQ059264.1	PQ059264	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel3_nopv2_cre
+PQ059265.1	PQ059265	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel3_nopv2_cre,panel4_asr_PV2
+PQ059266.1	PQ059266	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel3_nopv2_cre
+PQ059267.1	PQ059267	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel3_nopv2_cre
+PQ059268.1	PQ059268	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel3_nopv2_cre
+PQ059269.1	PQ059269	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel3_nopv2_cre
+PQ059270.1	PQ059270	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7442		Nigeria		panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+PQ812274.1	PQ812274	EV-C	poliovirus	PV2	cVDPV	complete_genome	7360		Finland	PV2_2024_FIN_ENV_2024_00142_063009	panel4_asr_PV2
+PQ824229.1	PQ824229	EV-C	poliovirus	PV2	cVDPV	complete_genome	7362		United Kingdom	ENV_UNK_24_128_WG	panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2,panel5_fragment_stress
+PQ889376.1	PQ889376	EV-C	non_polio_enterovirus	CVA11		unknown	7333		Cameroon	CMR-S81-N1	panel2_evc_polio_recomb
+PU749297.1	PU749297	EV-C	poliovirus	PV2	wild	complete_genome	7439				panel2_evc_polio_recomb,panel4_asr_PV2
+PV576857.1	PV576857	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7414		Uganda	UGA_23_11020	panel4_asr_PV2
+PV576895.1	PV576895	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7418		Uganda	UGA_22_10562	panel3_nopv2_cre
+PV576933.1	PV576933	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7418		Uganda	UGA_23_11010	panel4_asr_PV2
+PV576983.1	PV576983	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7408		Uganda	UGA_23_11002	panel2_evc_polio_recomb
+PV577008.1	PV577008	EV-C	poliovirus	PV2	Sabin-like	complete_genome	7413		Uganda	UGA_22_10074	panel4_asr_PV2
+PV867331.1	PV867331	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7435		Israel	8885BLR_24dec2024_Jerusalem	panel4_asr_PV1
+PV867361.1	PV867361	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7437		Israel	14372LR_2mar2025_Beit-Shemesh	panel4_asr_PV1
+PV867380.1	PV867380	EV-C	poliovirus	PV1	Sabin-like	complete_genome	7437		Israel	14416RL_25mar2025_Sorek	panel2_evc_polio_recomb
+PX000249.1	PX000249	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7360		Central African Republic	CAF-23-093-C3	panel3_nopv2_cre
+PX000252.1	PX000252	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7360		Central African Republic	CAF-23-112-C1	panel3_nopv2_cre
+PX000254.1	PX000254	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7278		Central African Republic	CAF-23-189	panel3_nopv2_cre
+PX000255.1	PX000255	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7360		Central African Republic	CAF-23-190	panel3_nopv2_cre
+PX000269.1	PX000269	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7469		Central African Republic	CAF-22-012CC	panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+PX000270.1	PX000270	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7469		Central African Republic	CAF-22-117-C1	panel3_nopv2_cre
+PX000271.1	PX000271	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7490		Central African Republic	CAF-22-127-C1	panel3_nopv2_cre
+PX000272.1	PX000272	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7477		Central African Republic	CAF-22-127-C2	panel3_nopv2_cre
+PX000273.1	PX000273	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7474		Central African Republic	CAF-22-128-C3	panel3_nopv2_cre
+PX000274.1	PX000274	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7461		Central African Republic	CAF-22-260	panel3_nopv2_cre
+PX000276.1	PX000276	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7453		Central African Republic	CAF-22-339	panel3_nopv2_cre
+PX000278.1	PX000278	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7453		Central African Republic	CAF-22-359	panel3_nopv2_cre
+PX000279.1	PX000279	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7290		Central African Republic	CAF-22-367	panel3_nopv2_cre
+PX000280.1	PX000280	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7458		Central African Republic	CAF-22-371	panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+PX000281.1	PX000281	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7438		Central African Republic	CAF-22-383	panel3_nopv2_cre
+PX000284.1	PX000284	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7360		Central African Republic	CAF-23-001	panel3_nopv2_cre
+PX000285.1	PX000285	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7392		Central African Republic	CAF-23-005CC	panel3_nopv2_cre
+PX000287.1	PX000287	EV-C	poliovirus	PV2	VDPV-n	other_fragment	7465		Central African Republic	CAF-23-023	panel3_nopv2_cre
+PX000291.1	PX000291	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7406		Central African Republic	CAF-23-157C1	panel3_nopv2_cre
+PX000292.1	PX000292	EV-C	poliovirus	PV2	VDPV-n	other_fragment	7364		Central African Republic	CAF-23-169	panel3_nopv2_cre
+PX000293.1	PX000293	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7278		Central African Republic	CAF-23-188	panel3_nopv2_cre
+PX000294.1	PX000294	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7452		Central African Republic	CAF-23-212	panel3_nopv2_cre
+PX000295.1	PX000295	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7410		Central African Republic	CAF-23-220	panel3_nopv2_cre
+PX000296.1	PX000296	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7458		Central African Republic	CAF-23-222	panel3_nopv2_cre
+PX000297.1	PX000297	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7462		Central African Republic	CAF-23-223	panel3_nopv2_cre
+PX000298.1	PX000298	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7443		Central African Republic	CAF-23-225	panel3_nopv2_cre
+PX000299.1	PX000299	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7280		Central African Republic	CAF-23-226	panel3_nopv2_cre
+PX000300.1	PX000300	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7398		Central African Republic	CAF-23-250	panel3_nopv2_cre
+PX000301.1	PX000301	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7409		Central African Republic	CAF-23-324	panel3_nopv2_cre
+PX000302.1	PX000302	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7414		Central African Republic	CAF-23-332	panel3_nopv2_cre
+PX000304.1	PX000304	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7278		Central African Republic	CAF-23-351	panel3_nopv2_cre
+PX000305.1	PX000305	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7421		Central African Republic	CAF-23-370	panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+PX000308.1	PX000308	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7469		Central African Republic	ENV-CAF-22-085	panel3_nopv2_cre
+PX000310.1	PX000310	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7466		Central African Republic	ENV-CAF-22-098-B6	panel3_nopv2_cre
+PX000312.1	PX000312	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7405		Central African Republic	ENV-CAF-22-134-B6	panel3_nopv2_cre
+PX000313.1	PX000313	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7441		Central African Republic	ENV-CAF-23-004-B8	panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+PX000314.1	PX000314	EV-C	poliovirus	PV2	cVDPV-n	other_fragment	7350		Central African Republic	ENV-CAF-23-084	panel3_nopv2_cre
+PX000315.1	PX000315	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7415		Central African Republic	ENV-CAF-23-096-B6	panel3_nopv2_cre
+PX000316.1	PX000316	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7410		Central African Republic	ENV-CAF-23-103-B6	panel3_nopv2_cre
+PX000317.1	PX000317	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7410		Central African Republic	ENV-CAF-23-105-B6	panel3_nopv2_cre
+PX242080.1	PX242080	EV-C	non_polio_enterovirus	CVA24		unknown	7327		Kenya	KE/KLF/0047/2024	panel3_nopv2_cre
+PX725678.1	PX725678	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7500		Botswana	BOT/2023-23647	panel2_evc_polio_recomb,panel3_nopv2_cre,panel4_asr_PV2
+PX725679.1	PX725679	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7501		Botswana	BOT/2023-23648	panel3_nopv2_cre
+PX725680.1	PX725680	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7501		Botswana	BOT/2023-23649	panel3_nopv2_cre
+PX725681.1	PX725681	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7501		Botswana	BOT/2023-23650	panel3_nopv2_cre
+PX725682.1	PX725682	EV-C	poliovirus	PV2	cVDPV-n	complete_genome	7501		Botswana	BOT/2023-23651	panel2_evc_polio_recomb,panel3_nopv2_cre
+PX939681.1	PX939681	EV-C	poliovirus	PV2	nOPV-L	other_fragment	7401		Central African Republic	nOPV2_CAF-23-161-C1	panel3_nopv2_cre

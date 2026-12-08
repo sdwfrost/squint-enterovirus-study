@@ -1,0 +1,995 @@
+{
+  "provenance": {
+    "seed": 20261208,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 12,
+    "evgc_release": "5.4.0",
+    "evgc_commit": "84e7e9c3b6c13ae8b0576d32cb59d89d694ead87",
+    "squint_commit": "f5192ed",
+    "mafft_version": "v7.526 (2024/Apr/26)"
+  },
+  "raw_manifest": {
+    "genbank_query": "raw/genbank_query.md",
+    "retrieval_date": "2026-05-07",
+    "record_count": 25727,
+    "archive": "raw/sequence.gb.zip",
+    "archive_sha256": "96848ce1c275359e25736beb21831acbfccb1b503d3b718cf131eca741abc609",
+    "archive_member": "sequence.gb",
+    "uncompressed_bytes": 144258569,
+    "uncompressed_sha256": "d72e8e4dad2b0a1b1953bc827397b917c9ca8a50542f637dc83ce046a5fed2f3",
+    "source_upstream_commit": "b10763f9592794461eee94a7a36798f48b7503a0"
+  },
+  "release_5_4_0_audit": {
+    "total_records": 24305,
+    "poliovirus_vouched": 10089,
+    "non_polio_provisional": 14216,
+    "full_genomes_ge7000": 3639,
+    "poliovirus_full_ge7000": 2010,
+    "npev_full_ge7000": 1629,
+    "nopv_family_records": 59,
+    "di_particles": 14
+  },
+  "sabin2_region_coords": {
+    "5UTR": [
+      1,
+      747,
+      747
+    ],
+    "VP4": [
+      748,
+      954,
+      207
+    ],
+    "VP2": [
+      955,
+      1767,
+      813
+    ],
+    "VP3": [
+      1768,
+      2481,
+      714
+    ],
+    "VP1": [
+      2482,
+      3384,
+      903
+    ],
+    "2A": [
+      3385,
+      3831,
+      447
+    ],
+    "2B": [
+      3832,
+      4122,
+      291
+    ],
+    "2C": [
+      4123,
+      5109,
+      987
+    ],
+    "3A": [
+      5110,
+      5370,
+      261
+    ],
+    "3B": [
+      5371,
+      5436,
+      66
+    ],
+    "3C": [
+      5437,
+      5985,
+      549
+    ],
+    "3D": [
+      5986,
+      7371,
+      1386
+    ],
+    "3UTR": [
+      7372,
+      7439,
+      68
+    ]
+  },
+  "sabin2_ev_aln_cols": {
+    "5UTR": [
+      0,
+      782
+    ],
+    "VP4": [
+      783,
+      989
+    ],
+    "VP2": [
+      990,
+      1874
+    ],
+    "VP3": [
+      1875,
+      2630
+    ],
+    "VP1": [
+      2631,
+      3947
+    ],
+    "2A": [
+      3948,
+      4445
+    ],
+    "2B": [
+      4446,
+      4757
+    ],
+    "2C": [
+      4758,
+      5777
+    ],
+    "3A": [
+      5778,
+      6053
+    ],
+    "3B": [
+      6054,
+      6122
+    ],
+    "3C": [
+      6123,
+      6674
+    ],
+    "3D": [
+      6675,
+      8145
+    ],
+    "3UTR": [
+      8146,
+      8213
+    ],
+    "P1": [
+      783,
+      3947
+    ],
+    "P2": [
+      3948,
+      5777
+    ],
+    "P3": [
+      5778,
+      8145
+    ]
+  },
+  "panels": {
+    "panel1_ev_genus": {
+      "n_seqs": 64,
+      "regions": {
+        "5UTR": {
+          "n_seqs": 61,
+          "ref_cols": 765,
+          "min_nt": 646,
+          "med_nt": 732,
+          "max_nt": 756
+        },
+        "VP4": {
+          "n_seqs": 64,
+          "ref_cols": 207,
+          "min_nt": 207,
+          "med_nt": 207,
+          "max_nt": 207
+        },
+        "VP2": {
+          "n_seqs": 64,
+          "ref_cols": 834,
+          "min_nt": 744,
+          "med_nt": 783,
+          "max_nt": 816
+        },
+        "VP3": {
+          "n_seqs": 64,
+          "ref_cols": 738,
+          "min_nt": 714,
+          "med_nt": 720,
+          "max_nt": 726
+        },
+        "VP1": {
+          "n_seqs": 64,
+          "ref_cols": 1074,
+          "min_nt": 846,
+          "med_nt": 903,
+          "max_nt": 927
+        },
+        "2A": {
+          "n_seqs": 64,
+          "ref_cols": 447,
+          "min_nt": 444,
+          "med_nt": 447,
+          "max_nt": 447
+        },
+        "2B": {
+          "n_seqs": 64,
+          "ref_cols": 297,
+          "min_nt": 291,
+          "med_nt": 297,
+          "max_nt": 297
+        },
+        "2C": {
+          "n_seqs": 64,
+          "ref_cols": 993,
+          "min_nt": 987,
+          "med_nt": 987,
+          "max_nt": 990
+        },
+        "3A": {
+          "n_seqs": 64,
+          "ref_cols": 267,
+          "min_nt": 258,
+          "med_nt": 267,
+          "max_nt": 267
+        },
+        "3B": {
+          "n_seqs": 64,
+          "ref_cols": 66,
+          "min_nt": 66,
+          "med_nt": 66,
+          "max_nt": 66
+        },
+        "3C": {
+          "n_seqs": 64,
+          "ref_cols": 549,
+          "min_nt": 549,
+          "med_nt": 549,
+          "max_nt": 549
+        },
+        "3D": {
+          "n_seqs": 64,
+          "ref_cols": 1405,
+          "min_nt": 1375,
+          "med_nt": 1404,
+          "max_nt": 1517
+        },
+        "3UTR": {
+          "n_seqs": 56,
+          "ref_cols": 68,
+          "min_nt": 41,
+          "med_nt": 67,
+          "max_nt": 153
+        },
+        "P1": {
+          "n_seqs": 64,
+          "ref_cols": 2853,
+          "min_nt": 2556,
+          "med_nt": 2589,
+          "max_nt": 2661
+        },
+        "P2": {
+          "n_seqs": 64,
+          "ref_cols": 1737,
+          "min_nt": 1722,
+          "med_nt": 1731,
+          "max_nt": 1734
+        },
+        "P3": {
+          "n_seqs": 64,
+          "ref_cols": 2287,
+          "min_nt": 2257,
+          "med_nt": 2277,
+          "max_nt": 2393
+        }
+      }
+    },
+    "panel2_evc_polio_recomb": {
+      "n_seqs": 84,
+      "regions": {
+        "5UTR": {
+          "n_seqs": 81,
+          "ref_cols": 758,
+          "min_nt": 665,
+          "med_nt": 742,
+          "max_nt": 809
+        },
+        "VP4": {
+          "n_seqs": 84,
+          "ref_cols": 207,
+          "min_nt": 207,
+          "med_nt": 207,
+          "max_nt": 207
+        },
+        "VP2": {
+          "n_seqs": 84,
+          "ref_cols": 816,
+          "min_nt": 807,
+          "med_nt": 813,
+          "max_nt": 816
+        },
+        "VP3": {
+          "n_seqs": 84,
+          "ref_cols": 726,
+          "min_nt": 714,
+          "med_nt": 714,
+          "max_nt": 726
+        },
+        "VP1": {
+          "n_seqs": 84,
+          "ref_cols": 939,
+          "min_nt": 888,
+          "med_nt": 903,
+          "max_nt": 927
+        },
+        "2A": {
+          "n_seqs": 84,
+          "ref_cols": 447,
+          "min_nt": 444,
+          "med_nt": 447,
+          "max_nt": 447
+        },
+        "2B": {
+          "n_seqs": 84,
+          "ref_cols": 291,
+          "min_nt": 291,
+          "med_nt": 291,
+          "max_nt": 291
+        },
+        "2C": {
+          "n_seqs": 84,
+          "ref_cols": 987,
+          "min_nt": 987,
+          "med_nt": 987,
+          "max_nt": 987
+        },
+        "3A": {
+          "n_seqs": 84,
+          "ref_cols": 264,
+          "min_nt": 261,
+          "med_nt": 261,
+          "max_nt": 264
+        },
+        "3B": {
+          "n_seqs": 84,
+          "ref_cols": 66,
+          "min_nt": 66,
+          "med_nt": 66,
+          "max_nt": 66
+        },
+        "3C": {
+          "n_seqs": 84,
+          "ref_cols": 549,
+          "min_nt": 549,
+          "med_nt": 549,
+          "max_nt": 549
+        },
+        "3D": {
+          "n_seqs": 84,
+          "ref_cols": 1385,
+          "min_nt": 1380,
+          "med_nt": 1386,
+          "max_nt": 1517
+        },
+        "3UTR": {
+          "n_seqs": 76,
+          "ref_cols": 68,
+          "min_nt": 33,
+          "med_nt": 68,
+          "max_nt": 101
+        },
+        "P1": {
+          "n_seqs": 84,
+          "ref_cols": 2688,
+          "min_nt": 2625,
+          "med_nt": 2637,
+          "max_nt": 2661
+        },
+        "P2": {
+          "n_seqs": 84,
+          "ref_cols": 1725,
+          "min_nt": 1722,
+          "med_nt": 1725,
+          "max_nt": 1725
+        },
+        "P3": {
+          "n_seqs": 84,
+          "ref_cols": 2264,
+          "min_nt": 2256,
+          "med_nt": 2262,
+          "max_nt": 2393
+        }
+      }
+    },
+    "panel3_nopv2_cre": {
+      "n_seqs": 74,
+      "regions": {
+        "5UTR": {
+          "n_seqs": 73,
+          "ref_cols": 737,
+          "min_nt": 586,
+          "med_nt": 750,
+          "max_nt": 809
+        },
+        "VP4": {
+          "n_seqs": 74,
+          "ref_cols": 207,
+          "min_nt": 207,
+          "med_nt": 207,
+          "max_nt": 207
+        },
+        "VP2": {
+          "n_seqs": 74,
+          "ref_cols": 816,
+          "min_nt": 807,
+          "med_nt": 813,
+          "max_nt": 816
+        },
+        "VP3": {
+          "n_seqs": 74,
+          "ref_cols": 723,
+          "min_nt": 714,
+          "med_nt": 714,
+          "max_nt": 720
+        },
+        "VP1": {
+          "n_seqs": 74,
+          "ref_cols": 942,
+          "min_nt": 894,
+          "med_nt": 903,
+          "max_nt": 924
+        },
+        "2A": {
+          "n_seqs": 74,
+          "ref_cols": 447,
+          "min_nt": 444,
+          "med_nt": 447,
+          "max_nt": 447
+        },
+        "2B": {
+          "n_seqs": 74,
+          "ref_cols": 291,
+          "min_nt": 291,
+          "med_nt": 291,
+          "max_nt": 291
+        },
+        "2C": {
+          "n_seqs": 74,
+          "ref_cols": 987,
+          "min_nt": 987,
+          "med_nt": 987,
+          "max_nt": 987
+        },
+        "3A": {
+          "n_seqs": 74,
+          "ref_cols": 261,
+          "min_nt": 261,
+          "med_nt": 261,
+          "max_nt": 261
+        },
+        "3B": {
+          "n_seqs": 74,
+          "ref_cols": 66,
+          "min_nt": 66,
+          "med_nt": 66,
+          "max_nt": 66
+        },
+        "3C": {
+          "n_seqs": 74,
+          "ref_cols": 549,
+          "min_nt": 549,
+          "med_nt": 549,
+          "max_nt": 549
+        },
+        "3D": {
+          "n_seqs": 74,
+          "ref_cols": 1383,
+          "min_nt": 1386,
+          "med_nt": 1386,
+          "max_nt": 1454
+        },
+        "3UTR": {
+          "n_seqs": 63,
+          "ref_cols": 66,
+          "min_nt": 38,
+          "med_nt": 68,
+          "max_nt": 69
+        },
+        "P1": {
+          "n_seqs": 74,
+          "ref_cols": 2688,
+          "min_nt": 2634,
+          "med_nt": 2637,
+          "max_nt": 2658
+        },
+        "P2": {
+          "n_seqs": 74,
+          "ref_cols": 1725,
+          "min_nt": 1722,
+          "med_nt": 1725,
+          "max_nt": 1725
+        },
+        "P3": {
+          "n_seqs": 74,
+          "ref_cols": 2259,
+          "min_nt": 2262,
+          "med_nt": 2262,
+          "max_nt": 2330
+        }
+      }
+    },
+    "panel4_asr": {
+      "PV1": {
+        "n_seqs": 29,
+        "regions": {
+          "5UTR": {
+            "n_seqs": 29,
+            "ref_cols": 736,
+            "min_nt": 665,
+            "med_nt": 736,
+            "max_nt": 745
+          },
+          "VP4": {
+            "n_seqs": 29,
+            "ref_cols": 207,
+            "min_nt": 207,
+            "med_nt": 207,
+            "max_nt": 207
+          },
+          "VP2": {
+            "n_seqs": 29,
+            "ref_cols": 816,
+            "min_nt": 816,
+            "med_nt": 816,
+            "max_nt": 816
+          },
+          "VP3": {
+            "n_seqs": 29,
+            "ref_cols": 714,
+            "min_nt": 714,
+            "med_nt": 714,
+            "max_nt": 714
+          },
+          "VP1": {
+            "n_seqs": 29,
+            "ref_cols": 906,
+            "min_nt": 906,
+            "med_nt": 906,
+            "max_nt": 906
+          },
+          "2A": {
+            "n_seqs": 29,
+            "ref_cols": 447,
+            "min_nt": 447,
+            "med_nt": 447,
+            "max_nt": 447
+          },
+          "2B": {
+            "n_seqs": 29,
+            "ref_cols": 291,
+            "min_nt": 291,
+            "med_nt": 291,
+            "max_nt": 291
+          },
+          "2C": {
+            "n_seqs": 29,
+            "ref_cols": 987,
+            "min_nt": 987,
+            "med_nt": 987,
+            "max_nt": 987
+          },
+          "3A": {
+            "n_seqs": 29,
+            "ref_cols": 261,
+            "min_nt": 261,
+            "med_nt": 261,
+            "max_nt": 261
+          },
+          "3B": {
+            "n_seqs": 29,
+            "ref_cols": 66,
+            "min_nt": 66,
+            "med_nt": 66,
+            "max_nt": 66
+          },
+          "3C": {
+            "n_seqs": 29,
+            "ref_cols": 549,
+            "min_nt": 549,
+            "med_nt": 549,
+            "max_nt": 549
+          },
+          "3D": {
+            "n_seqs": 29,
+            "ref_cols": 1383,
+            "min_nt": 1386,
+            "med_nt": 1386,
+            "max_nt": 1386
+          },
+          "3UTR": {
+            "n_seqs": 29,
+            "ref_cols": 68,
+            "min_nt": 33,
+            "med_nt": 69,
+            "max_nt": 101
+          },
+          "P1": {
+            "n_seqs": 29,
+            "ref_cols": 2643,
+            "min_nt": 2643,
+            "med_nt": 2643,
+            "max_nt": 2643
+          },
+          "P2": {
+            "n_seqs": 29,
+            "ref_cols": 1725,
+            "min_nt": 1725,
+            "med_nt": 1725,
+            "max_nt": 1725
+          },
+          "P3": {
+            "n_seqs": 29,
+            "ref_cols": 2259,
+            "min_nt": 2262,
+            "med_nt": 2262,
+            "max_nt": 2262
+          }
+        }
+      },
+      "PV2": {
+        "n_seqs": 37,
+        "regions": {
+          "5UTR": {
+            "n_seqs": 33,
+            "ref_cols": 736,
+            "min_nt": 675,
+            "med_nt": 747,
+            "max_nt": 808
+          },
+          "VP4": {
+            "n_seqs": 37,
+            "ref_cols": 207,
+            "min_nt": 207,
+            "med_nt": 207,
+            "max_nt": 207
+          },
+          "VP2": {
+            "n_seqs": 37,
+            "ref_cols": 813,
+            "min_nt": 813,
+            "med_nt": 813,
+            "max_nt": 813
+          },
+          "VP3": {
+            "n_seqs": 37,
+            "ref_cols": 714,
+            "min_nt": 714,
+            "med_nt": 714,
+            "max_nt": 714
+          },
+          "VP1": {
+            "n_seqs": 37,
+            "ref_cols": 903,
+            "min_nt": 903,
+            "med_nt": 903,
+            "max_nt": 903
+          },
+          "2A": {
+            "n_seqs": 37,
+            "ref_cols": 447,
+            "min_nt": 447,
+            "med_nt": 447,
+            "max_nt": 447
+          },
+          "2B": {
+            "n_seqs": 37,
+            "ref_cols": 291,
+            "min_nt": 291,
+            "med_nt": 291,
+            "max_nt": 291
+          },
+          "2C": {
+            "n_seqs": 37,
+            "ref_cols": 987,
+            "min_nt": 987,
+            "med_nt": 987,
+            "max_nt": 987
+          },
+          "3A": {
+            "n_seqs": 37,
+            "ref_cols": 261,
+            "min_nt": 261,
+            "med_nt": 261,
+            "max_nt": 261
+          },
+          "3B": {
+            "n_seqs": 37,
+            "ref_cols": 66,
+            "min_nt": 66,
+            "med_nt": 66,
+            "max_nt": 66
+          },
+          "3C": {
+            "n_seqs": 37,
+            "ref_cols": 549,
+            "min_nt": 549,
+            "med_nt": 549,
+            "max_nt": 549
+          },
+          "3D": {
+            "n_seqs": 37,
+            "ref_cols": 1383,
+            "min_nt": 1386,
+            "med_nt": 1386,
+            "max_nt": 1517
+          },
+          "3UTR": {
+            "n_seqs": 33,
+            "ref_cols": 66,
+            "min_nt": 33,
+            "med_nt": 68,
+            "max_nt": 69
+          },
+          "P1": {
+            "n_seqs": 37,
+            "ref_cols": 2637,
+            "min_nt": 2637,
+            "med_nt": 2637,
+            "max_nt": 2637
+          },
+          "P2": {
+            "n_seqs": 37,
+            "ref_cols": 1725,
+            "min_nt": 1725,
+            "med_nt": 1725,
+            "max_nt": 1725
+          },
+          "P3": {
+            "n_seqs": 37,
+            "ref_cols": 2259,
+            "min_nt": 2262,
+            "med_nt": 2262,
+            "max_nt": 2393
+          }
+        }
+      },
+      "PV3": {
+        "n_seqs": 29,
+        "regions": {
+          "5UTR": {
+            "n_seqs": 29,
+            "ref_cols": 756,
+            "min_nt": 708,
+            "med_nt": 739,
+            "max_nt": 747
+          },
+          "VP4": {
+            "n_seqs": 29,
+            "ref_cols": 207,
+            "min_nt": 207,
+            "med_nt": 207,
+            "max_nt": 207
+          },
+          "VP2": {
+            "n_seqs": 29,
+            "ref_cols": 813,
+            "min_nt": 813,
+            "med_nt": 813,
+            "max_nt": 813
+          },
+          "VP3": {
+            "n_seqs": 29,
+            "ref_cols": 714,
+            "min_nt": 714,
+            "med_nt": 714,
+            "max_nt": 714
+          },
+          "VP1": {
+            "n_seqs": 29,
+            "ref_cols": 900,
+            "min_nt": 900,
+            "med_nt": 900,
+            "max_nt": 900
+          },
+          "2A": {
+            "n_seqs": 29,
+            "ref_cols": 447,
+            "min_nt": 447,
+            "med_nt": 447,
+            "max_nt": 447
+          },
+          "2B": {
+            "n_seqs": 29,
+            "ref_cols": 291,
+            "min_nt": 291,
+            "med_nt": 291,
+            "max_nt": 291
+          },
+          "2C": {
+            "n_seqs": 29,
+            "ref_cols": 987,
+            "min_nt": 987,
+            "med_nt": 987,
+            "max_nt": 987
+          },
+          "3A": {
+            "n_seqs": 29,
+            "ref_cols": 261,
+            "min_nt": 261,
+            "med_nt": 261,
+            "max_nt": 261
+          },
+          "3B": {
+            "n_seqs": 29,
+            "ref_cols": 66,
+            "min_nt": 66,
+            "med_nt": 66,
+            "max_nt": 66
+          },
+          "3C": {
+            "n_seqs": 29,
+            "ref_cols": 549,
+            "min_nt": 549,
+            "med_nt": 549,
+            "max_nt": 549
+          },
+          "3D": {
+            "n_seqs": 29,
+            "ref_cols": 1383,
+            "min_nt": 1386,
+            "med_nt": 1386,
+            "max_nt": 1455
+          },
+          "3UTR": {
+            "n_seqs": 24,
+            "ref_cols": 66,
+            "min_nt": 45,
+            "med_nt": 68,
+            "max_nt": 101
+          },
+          "P1": {
+            "n_seqs": 29,
+            "ref_cols": 2634,
+            "min_nt": 2634,
+            "med_nt": 2634,
+            "max_nt": 2634
+          },
+          "P2": {
+            "n_seqs": 29,
+            "ref_cols": 1725,
+            "min_nt": 1725,
+            "med_nt": 1725,
+            "max_nt": 1725
+          },
+          "P3": {
+            "n_seqs": 29,
+            "ref_cols": 2259,
+            "min_nt": 2262,
+            "med_nt": 2262,
+            "max_nt": 2331
+          }
+        }
+      }
+    },
+    "panel5_fragment_stress": {
+      "n_seqs": 46,
+      "n_backbones": 20,
+      "n_named_frags": 22,
+      "n_di": 4
+    },
+    "panel6_hybrid_genomes": {
+      "n_seqs": 16,
+      "regions": {
+        "5UTR": {
+          "n_seqs": 15,
+          "ref_cols": 738,
+          "min_nt": 675,
+          "med_nt": 742,
+          "max_nt": 756
+        },
+        "VP4": {
+          "n_seqs": 16,
+          "ref_cols": 207,
+          "min_nt": 207,
+          "med_nt": 207,
+          "max_nt": 207
+        },
+        "VP2": {
+          "n_seqs": 16,
+          "ref_cols": 825,
+          "min_nt": 744,
+          "med_nt": 783,
+          "max_nt": 816
+        },
+        "VP3": {
+          "n_seqs": 16,
+          "ref_cols": 738,
+          "min_nt": 714,
+          "med_nt": 720,
+          "max_nt": 726
+        },
+        "VP1": {
+          "n_seqs": 16,
+          "ref_cols": 996,
+          "min_nt": 846,
+          "med_nt": 900,
+          "max_nt": 918
+        },
+        "2A": {
+          "n_seqs": 16,
+          "ref_cols": 447,
+          "min_nt": 447,
+          "med_nt": 447,
+          "max_nt": 447
+        },
+        "2B": {
+          "n_seqs": 16,
+          "ref_cols": 297,
+          "min_nt": 291,
+          "med_nt": 297,
+          "max_nt": 297
+        },
+        "2C": {
+          "n_seqs": 16,
+          "ref_cols": 993,
+          "min_nt": 987,
+          "med_nt": 987,
+          "max_nt": 990
+        },
+        "3A": {
+          "n_seqs": 16,
+          "ref_cols": 267,
+          "min_nt": 258,
+          "med_nt": 267,
+          "max_nt": 267
+        },
+        "3B": {
+          "n_seqs": 16,
+          "ref_cols": 66,
+          "min_nt": 66,
+          "med_nt": 66,
+          "max_nt": 66
+        },
+        "3C": {
+          "n_seqs": 16,
+          "ref_cols": 549,
+          "min_nt": 549,
+          "med_nt": 549,
+          "max_nt": 549
+        },
+        "3D": {
+          "n_seqs": 16,
+          "ref_cols": 1405,
+          "min_nt": 1375,
+          "med_nt": 1404,
+          "max_nt": 1452
+        },
+        "3UTR": {
+          "n_seqs": 14,
+          "ref_cols": 68,
+          "min_nt": 66,
+          "med_nt": 68,
+          "max_nt": 153
+        },
+        "P1": {
+          "n_seqs": 16,
+          "ref_cols": 2766,
+          "min_nt": 2556,
+          "med_nt": 2589,
+          "max_nt": 2658
+        },
+        "P2": {
+          "n_seqs": 16,
+          "ref_cols": 1737,
+          "min_nt": 1725,
+          "med_nt": 1731,
+          "max_nt": 1734
+        },
+        "P3": {
+          "n_seqs": 16,
+          "ref_cols": 2287,
+          "min_nt": 2257,
+          "med_nt": 2277,
+          "max_nt": 2328
+        }
+      }
+    }
+  }
+}
