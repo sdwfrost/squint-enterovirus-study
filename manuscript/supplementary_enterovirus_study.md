@@ -2,7 +2,7 @@
 
 **Simon D. W. Frost *et al.*** — December 2026
 
-> Companion study to [`squint-rdrp-study`](https://github.com/sdwfrost/squint-rdrp-study), evaluating [SQUINT](https://github.com/sdwfrost/squint) (commit `f5192ed`) across curated Release 5.4.0 of [`famulare/enterovirus-genbank-curated`](https://github.com/famulare/enterovirus-genbank-curated) (`84e7e9c3b6c13ae8b0576d32cb59d89d694ead87`; 24,305 curated records; 3,639 full genomes >= 7,000 nt).
+> Companion study to [`squint-rdrp-study`](https://github.com/sdwfrost/squint-rdrp-study), evaluating [SQUINT](https://github.com/veg/squint) (Kosakovsky Pond *et al.* 2026; using fork optimization PR #8 commit `f5192ed` at [`sdwfrost/squint`](https://github.com/sdwfrost/squint)) across curated Release 5.4.0 of [`famulare/enterovirus-genbank-curated`](https://github.com/famulare/enterovirus-genbank-curated) (`84e7e9c3b6c13ae8b0576d32cb59d89d694ead87`; 24,305 curated records; 3,639 full genomes >= 7,000 nt).
 
 ---
 

@@ -316,10 +316,11 @@ non-collinear translocation of the 61-nt <em>cis</em>-acting replication
 element (<em>cre</em>) from protein 2C into the 5’ UTR (<em>cre5</em>).
 Here we present a companion empirical study to the RdRp protein
 benchmark <span class="citation" data-cites="frost2026rdrp">(Frost
-2026a)</span>, evaluating SQUINT <span class="citation" data-cites="frost2026squint">(Frost 2026b)</span> (commit
-<code>f5192ed</code>) across curated Release 5.4.0 of
-<code>enterovirus-genbank-curated</code> <span class="citation" data-cites="famulare2026evgc">(Famulare 2026)</span> (24,305 records;
-3,639 full genomes
+2026)</span>, evaluating SQUINT <span class="citation" data-cites="kosakovskypond2026squint">(<span class="nocase">Kosakovsky
+Pond et al.</span> 2026)</span> (<a href="https://github.com/veg/squint" class="uri">https://github.com/veg/squint</a>; benchmarked with fork
+optimization commit <code>f5192ed</code> at <a href="https://github.com/sdwfrost/squint" class="uri">https://github.com/sdwfrost/squint</a>) across curated
+Release 5.4.0 of <code>enterovirus-genbank-curated</code> <span class="citation" data-cites="famulare2026evgc">(Famulare 2026)</span>
+(24,305 records; 3,639 full genomes
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>7</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">\ge 7{,}000</annotation></semantics></math> nt).
 Six reproducible investigations and four validated prototypes
 demonstrate: (1) unsupervised ORF/UTR discovery across 4-species full
@@ -396,7 +397,7 @@ and unsupervised translocation scanner ROC-AUC
 </header>
 <h1 id="introduction-and-study-design">S1. Introduction and Study
 Design</h1>
-<p>Whereas our companion study <span class="citation" data-cites="frost2026rdrp">(Frost 2026a)</span> evaluated SQUINT
+<p>Whereas our companion study <span class="citation" data-cites="frost2026rdrp">(Frost 2026)</span> evaluated SQUINT
 exclusively on deep-divergence protein alignments of RNA virus
 polymerases (RdRps), operational viral genomics routinely operates on
 full-length nucleotide and codon sequences spanning untranslated
@@ -1918,7 +1919,7 @@ ROC-AUC
 0/62 FP).</figcaption>
 </figure>
 <h1 id="discussion-and-limitations">S8. Discussion and Limitations</h1>
-<p>Together with our companion RdRp study <span class="citation" data-cites="frost2026rdrp">(Frost 2026a)</span>, these Enterovirus
+<p>Together with our companion RdRp study <span class="citation" data-cites="frost2026rdrp">(Frost 2026)</span>, these Enterovirus
 investigations demonstrate that SQUINT’s scale-quotiented transducer and
 lossless <code>.hdb</code> representation generalize seamlessly from
 deep protein phylogeny to operational nucleotide/codon viral genomics.
@@ -1989,14 +1990,9 @@ Enterovirus and Poliovirus GenBank Sequences and Unified Alignments
 (Release 5.4.0)</em>. <a href="https://github.com/famulare/enterovirus-genbank-curated" class="uri">Https://github.com/famulare/enterovirus-genbank-curated</a>.
 </div>
 <div id="ref-frost2026rdrp" class="csl-entry" role="listitem">
-Frost, Simon D. W. 2026a. <em>Scale-Quotiented Homology Discovery,
+Frost, Simon D. W. 2026. <em>Scale-Quotiented Homology Discovery,
 Alignment, and Ancestral Reconstruction across Divergent RNA Virus
 Polymerases</em>. <a href="https://github.com/sdwfrost/squint-rdrp-study" class="uri">Https://github.com/sdwfrost/squint-rdrp-study</a>.
-</div>
-<div id="ref-frost2026squint" class="csl-entry" role="listitem">
-Frost, Simon D. W. 2026b. <em>SQUINT: Scale-Quotiented
-Unaligned-Interval Network Transducer for Multi-Scale Homology
-Discovery, Alignment, and Ancestral Reconstruction</em>. <a href="https://github.com/sdwfrost/squint" class="uri">Https://github.com/sdwfrost/squint</a>.
 </div>
 <div id="ref-goodfellow2000cre" class="csl-entry" role="listitem">
 Goodfellow, Ian, Yasmin Chaudhry, A. Richardson, et al. 2000.
@@ -2031,6 +2027,12 @@ Konopka-Anstadt, Jennifer L., Ray Campagnoli, Anne Vincent, et al. 2020.
 <span>“Development of a New Oral Poliovirus Vaccine for the Eradication
 End Game Using Codon Deoptimization.”</span> <em>Npj Vaccines</em> 5:
 26. <a href="https://doi.org/10.1038/s41541-020-0176-7">https://doi.org/10.1038/s41541-020-0176-7</a>.
+</div>
+<div id="ref-kosakovskypond2026squint" class="csl-entry" role="listitem">
+<span class="nocase">Kosakovsky Pond, Sergei L. et al.</span> 2026.
+<em><span>SQUINT</span>: Lossless Compression Resolves a Multi-Scale
+Hierarchy of Sequence Homology</em>. Software and preprint manuscript,
+<a href="https://github.com/veg/squint" class="uri">https://github.com/veg/squint</a>.
 </div>
 <div id="ref-lukashev2005recomb" class="csl-entry" role="listitem">
 Lukashev, Alexander N. 2005. <span>“Role of Recombination in Evolution

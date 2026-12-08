@@ -4,7 +4,7 @@
 
 *Simon D. W. Frost et al. — December 2026*
 
-Companion nucleotide, codon, hybrid, and recombination study to [`squint-rdrp-study`](https://github.com/sdwfrost/squint-rdrp-study), evaluating [SQUINT](https://github.com/sdwfrost/squint) (PR #8, commit `f5192ed`) against MAFFT v7.526 on pinned Release 5.4.0 of [`famulare/enterovirus-genbank-curated`](https://github.com/famulare/enterovirus-genbank-curated) (`84e7e9c3b6c13ae8b0576d32cb59d89d694ead87`; 24,305 records; 3,639 full genomes >= 7,000 nt).
+Companion nucleotide, codon, hybrid, and recombination study to [`squint-rdrp-study`](https://github.com/sdwfrost/squint-rdrp-study), evaluating [SQUINT (`veg/squint`)](https://github.com/veg/squint) (Kosakovsky Pond *et al.* 2026; benchmarked with fork improvements in [`sdwfrost/squint`](https://github.com/sdwfrost/squint) PR #8, commit `f5192ed`) against MAFFT v7.526 on pinned Release 5.4.0 of [`famulare/enterovirus-genbank-curated`](https://github.com/famulare/enterovirus-genbank-curated) (`84e7e9c3b6c13ae8b0576d32cb59d89d694ead87`; 24,305 records; 3,639 full genomes >= 7,000 nt).
 
 ## Headline Findings
 
@@ -33,3 +33,9 @@ Companion nucleotide, codon, hybrid, and recombination study to [`squint-rdrp-st
 # export SQUINT_BIN=/path/to/squint MAFFT_BIN=/path/to/mafft EVGC_REPO=/path/to/enterovirus-genbank-curated
 make all
 ```
+
+## Citation
+
+- **SQUINT:** Kosakovsky Pond, S. L. *et al.* (2026). *SQUINT: Lossless compression resolves a multi-scale hierarchy of sequence homology.* https://github.com/veg/squint (fork optimization PR #8 commit `f5192ed`: https://github.com/sdwfrost/squint)
+- **Curated Enterovirus dataset:** Famulare, M. (2026). *enterovirus-genbank-curated (Release 5.4.0).* https://github.com/famulare/enterovirus-genbank-curated
+- **MAFFT:** Katoh, K., & Standley, D. M. (2013). *MAFFT multiple sequence alignment software version 7: improvements in performance and usability.* Molecular Biology and Evolution, 30(4), 772–780. https://doi.org/10.1093/molbev/mst010
